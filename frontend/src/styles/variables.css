@@ -1,0 +1,19 @@
+
+:root {
+  font-family: 'Inter', sans-serif;
+
+  --color-dark: #101114;
+  --color-lime: #D8FF63;
+  --color-light: #F4F3EF;
+  --color-gray: #A1A1AA;
+  --color-border: rgba(255, 255, 255, 0.12);
+
+  --font-heading: 'Inter', sans-serif;
+
+  --container-width: 1200px;
+  --section-spacing: 120px;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}

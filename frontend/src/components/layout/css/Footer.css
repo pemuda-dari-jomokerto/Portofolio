@@ -1,0 +1,140 @@
+
+.footer {
+  padding: 85px 0 25px;
+  background: #151619;
+  color: #f4f3ef;
+  border-top: 1px solid #303136;
+}
+
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  gap: 80px;
+  padding-bottom: 75px;
+}
+
+.footer-brand {
+  max-width: 360px;
+}
+
+.footer-logo {
+  color: #f4f3ef;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+}
+
+.footer-logo span {
+  color: #d8ff63;
+}
+
+.footer-brand p {
+  max-width: 320px;
+  margin: 20px 0 25px;
+  color: #929398;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.footer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #d8ff63;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: gap 0.3s ease;
+}
+
+.footer-cta:hover {
+  gap: 16px;
+}
+
+.footer-navigation {
+  display: flex;
+  gap: 100px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.footer-label {
+  margin-bottom: 8px;
+  color: #d8ff63;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.footer-column a {
+  color: #a5a5a8;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: #d8ff63;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: 25px;
+  border-top: 1px solid #303136;
+}
+
+.footer-bottom p {
+  color: #77787d;
+  font-size: 11px;
+}
+
+.footer-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #f4f3ef;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-back-top:hover {
+  color: #d8ff63;
+}
+
+@media (max-width: 700px) {
+  .footer {
+    padding-top: 65px;
+  }
+
+  .footer-main {
+    flex-direction: column;
+    gap: 55px;
+    padding-bottom: 55px;
+  }
+
+  .footer-navigation {
+    gap: 55px;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 400px) {
+  .footer-navigation {
+    gap: 35px;
+  }
+}
