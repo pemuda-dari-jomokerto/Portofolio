@@ -3,10 +3,10 @@
   position: fixed;
   right: 28px;
   bottom: 28px;
-  z-index: 999;
+  z-index: 9999;
 
-  width: 58px;
-  height: 58px;
+  width: 60px;
+  height: 60px;
 
   display: flex;
   align-items: center;
@@ -15,26 +15,123 @@
   background: #D8FF63;
   color: #101114;
 
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
+
   text-decoration: none;
 
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  box-shadow:
+    0 8px 25px rgba(216, 255, 99, 0.18),
+    0 4px 12px rgba(0, 0, 0, 0.2);
+
+  animation: whatsapp-float 3s ease-in-out infinite;
 
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
 }
 
+/* Lingkaran animasi */
+.whatsapp-button::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+
+  border: 1px solid rgba(216, 255, 99, 0.5);
+  border-radius: 50%;
+
+  animation: whatsapp-pulse 2.5s ease-out infinite;
+}
+
+/* Tooltip */
+.whatsapp-button::after {
+  content: "Chat with us";
+
+  position: absolute;
+  right: 75px;
+
+  padding: 9px 14px;
+
+  background: #191a1e;
+  color: #f4f3ef;
+
+  border: 1px solid #303136;
+  border-radius: 5px;
+
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateX(8px);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s ease;
+}
+
 .whatsapp-button:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  transform: translateY(-5px) scale(1.05);
+
+  box-shadow:
+    0 12px 30px rgba(216, 255, 99, 0.28),
+    0 8px 20px rgba(0, 0, 0, 0.2);
+
+  animation-play-state: paused;
+}
+
+.whatsapp-button:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.whatsapp-button:focus-visible {
+  outline: 3px solid #f4f3ef;
+  outline-offset: 5px;
+}
+
+@keyframes whatsapp-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes whatsapp-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
 }
 
 @media (max-width: 768px) {
   .whatsapp-button {
-    width: 52px;
-    height: 52px;
-    right: 18px;
-    bottom: 18px;
+    width: 54px;
+    height: 54px;
+    right: 20px;
+    bottom: 20px;
+  }
+
+  .whatsapp-button::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-button,
+  .whatsapp-button::before {
+    animation: none;
   }
 }
