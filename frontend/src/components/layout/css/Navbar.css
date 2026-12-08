@@ -5,7 +5,7 @@
   left: 0;
   width: 100%;
   z-index: 100;
-  background: rgba(16, 17, 20, 0.35);
+  background: rgba(11, 11, 10, 0.35);
   backdrop-filter: blur(0);
   -webkit-backdrop-filter: blur(0);
   border-bottom: 1px solid transparent;
@@ -17,7 +17,7 @@
 }
 
 .navbar.scrolled {
-  background: rgba(16, 17, 20, 0.88);
+  background: rgba(11, 11, 10, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--color-border);
@@ -52,7 +52,9 @@
 .navbar-links a {
   position: relative;
   color: var(--color-gray);
+  font-family: 'Righteous', var(--font-heading);
   font-size: 13px;
+  letter-spacing: 0.025em;
   text-decoration: none;
   transition: color 0.25s ease;
 }
@@ -84,8 +86,10 @@
   border-radius: 30px;
   background: var(--color-lime);
   color: var(--color-dark);
+  font-family: 'Righteous', var(--font-heading);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   text-decoration: none;
   transition:
     transform 0.25s ease,
@@ -93,7 +97,7 @@
 }
 
 .navbar-contact:hover {
-  background: #e5ff9b;
+  background: var(--color-sunshine);
   transform: translateY(-2px);
 }
 
@@ -117,26 +121,72 @@
   }
 
   .navbar-links {
-    display: none;
     position: absolute;
     top: 72px;
     left: 0;
     width: 100%;
-    padding: 28px 24px;
-    background: rgba(16, 17, 20, 0.98);
+    max-height: 0;
+    padding: 0 24px;
+    background: rgba(11, 11, 10, 0.98);
     backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid transparent;
     flex-direction: column;
     align-items: flex-start;
     gap: 25px;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition:
+      max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      padding 0.32s ease,
+      opacity 0.22s ease,
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease,
+      visibility 0s linear 0.38s;
   }
 
   .navbar-links.active {
-    display: flex;
+    max-height: calc(100dvh - 72px);
+    padding: 28px 24px;
+    border-bottom-color: var(--color-border);
+    overflow-y: auto;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition-delay: 0s;
   }
 
   .navbar-links a {
     font-size: 15px;
+    opacity: 0;
+    transform: translateY(-7px);
+    transition:
+      color 0.25s ease,
+      opacity 0.22s ease,
+      transform 0.28s ease;
+  }
+
+  .navbar-links.active a {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .navbar-links.active a:nth-child(1) { transition-delay: 0.04s; }
+  .navbar-links.active a:nth-child(2) { transition-delay: 0.08s; }
+  .navbar-links.active a:nth-child(3) { transition-delay: 0.12s; }
+  .navbar-links.active a:nth-child(4) { transition-delay: 0.16s; }
+  .navbar-links.active a:nth-child(5) { transition-delay: 0.20s; }
+  .navbar-links.active a:nth-child(6) { transition-delay: 0.24s; }
+
+  .navbar-menu svg {
+    transition: transform 0.25s ease;
+  }
+
+  .navbar-menu.active svg {
+    transform: rotate(90deg);
   }
 
   .navbar-contact {
@@ -162,5 +212,54 @@
     font-size: 11px;
     padding: 10px 11px;
     margin-right: 10px;
+  }
+}
+
+.navbar-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  font-style: italic;
+  line-height: 0.88;
+}
+
+.navbar-logo .brand-word {
+  color: var(--color-light);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -1.8px;
+}
+
+.navbar-logo .brand-subtitle {
+  align-self: center;
+  padding-top: 4px;
+  color: var(--color-orange);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.navbar-logo {
+  width: 132px;
+  height: 82px;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.brand-logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-links,
+  .navbar-links a,
+  .navbar-menu svg {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }

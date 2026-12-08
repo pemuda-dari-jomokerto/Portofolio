@@ -1,5 +1,6 @@
 
 import { ArrowUpRight, ArrowUp } from "lucide-react";
+import brandLogo from "../../assets/Kaboomi.png";
 import "./css/Footer.css";
 
 function Footer() {
@@ -11,7 +12,7 @@ function Footer() {
         <div className="footer-main">
           <div className="footer-brand">
             <a href="#home" className="footer-logo">
-              YOUR<span>STUDIO.</span>
+              <img src={brandLogo} alt="Kaboomi Studios" className="brand-logo-image" />
             </a>
 
             <p>
@@ -44,7 +45,7 @@ function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© {currentYear} YOUR STUDIO. All rights reserved.</p>
+          <p>© {currentYear} KABOOM! STUDIOS. All rights reserved.</p>
 
           <a href="#home" className="footer-back-top">
             BACK TO TOP <ArrowUp size={15} />

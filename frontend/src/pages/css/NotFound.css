@@ -6,8 +6,8 @@
   min-height: 75vh;
   padding: 140px 0 100px;
   overflow: hidden;
-  background: #101114;
-  color: #f4f3ef;
+  background: #0b0b0a;
+  color: #f0ece8;
 }
 
 .not-found-page .container {
@@ -16,7 +16,7 @@
 }
 
 .not-found-label {
-  color: #d8ff63;
+  color: #f47718;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.15em;
@@ -30,7 +30,7 @@
 }
 
 .not-found-page h1 span {
-  color: #d8ff63;
+  color: #f47718;
 }
 
 .not-found-page p {
@@ -46,8 +46,8 @@
   align-items: center;
   gap: 12px;
   padding: 15px 22px;
-  background: #d8ff63;
-  color: #101114;
+  background: #f47718;
+  color: #0b0b0a;
   font-size: 0.9rem;
   font-weight: 600;
   transition: transform 0.3s ease;

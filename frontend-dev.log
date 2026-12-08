@@ -1,0 +1,64 @@
+
+> frontend@0.0.0 dev
+> vite --host 0.0.0.0
+
+
+  VITE v8.4.1  ready in 1371 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: http://192.168.1.8:5173/  Ethernet
+19.08.08 [vite] (client) [optimizer] bundling dependencies...
+19.24.53 [vite] (client) hmr update /src/index.css
+19.24.53 [vite] (client) hmr update /src/index.css, /src/components/layout/Navbar.tsx
+19.24.53 [vite] (client) hmr update /src/index.css, /src/components/sections/Contact.tsx
+19.24.53 [vite] (client) hmr update /src/index.css, /src/components/layout/Footer.tsx
+19.24.53 [vite] (client) page reload index.html
+19.25.10 [vite] (client) hmr update /src/App.css, /src/index.css
+19.25.10 [vite] (client) hmr update /src/index.css
+19.25.10 [vite] (client) hmr update /src/index.css, /src/components/layout/css/Footer.css
+19.25.10 [vite] (client) hmr update /src/index.css, /src/components/layout/css/Navbar.css
+19.25.10 [vite] (client) hmr update /src/index.css, /src/components/layout/css/WhatsAppButton.css
+19.25.10 [vite] (client) hmr update /src/index.css, /src/components/sections/css/About.css
+19.25.10 [vite] (client) hmr update /src/index.css, /src/components/sections/css/Contact.css
+19.25.10 [vite] (client) hmr update /src/index.css, /src/components/sections/css/Hero.css
+19.25.10 [vite] (client) hmr update /src/index.css, /src/components/sections/css/Portfolio.css
+19.25.10 [vite] (client) hmr update /src/index.css, /src/components/sections/css/Pricing.css
+19.25.10 [vite] (client) hmr update /src/index.css, /src/components/sections/css/Services.css
+19.25.10 [vite] (client) hmr update /src/index.css, /src/pages/css/NotFound.css
+19.25.10 [vite] (client) hmr update /src/index.css, /src/components/sections/css/Testimonials.css
+19.25.10 [vite] (client) hmr update /src/index.css, /src/pages/css/PortfolioDetail.css
+19.25.10 [vite] (client) hmr update /src/index.css
+19.25.11 [vite] (client) hmr update /src/index.css, /src/components/layout/css/Navbar.css
+19.25.11 [vite] (client) hmr update /src/index.css, /src/components/sections/css/Hero.css
+19.25.11 [vite] (client) hmr update /src/index.css, /src/components/layout/css/Footer.css
+19.26.04 [vite] (client) hmr update /src/index.css
+19.26.26 [vite] (client) hmr update /src/index.css, /src/components/layout/Navbar.tsx
+19.26.26 [vite] (client) hmr update /src/index.css, /src/components/layout/Footer.tsx
+19.26.35 [vite] (client) hmr update /src/index.css, /src/components/layout/css/Navbar.css
+19.26.35 [vite] (client) hmr update /src/index.css, /src/components/layout/css/Footer.css
+19.42.37 [vite] (client) hmr update /src/components/layout/Navbar.tsx, /src/components/layout/Footer.tsx
+19.42.47 [vite] (client) hmr update /src/pages/Home.tsx, /src/pages/PortfolioDetail.tsx, /src/pages/NotFound.tsx
+20.13.57 [vite] (client) hmr update /src/index.css
+20.13.57 [vite] (client) hmr update /src/index.css
+20.17.49 [vite] (client) hmr update /src/index.css, /src/components/sections/css/Hero.css
+20.17.59 [vite] (client) hmr update /src/index.css
+20.18.25 [vite] (client) hmr update /src/index.css, /src/components/sections/css/Services.css
+20.18.25 [vite] (client) hmr update /src/index.css, /src/components/sections/css/Testimonials.css
+20.18.25 [vite] (client) hmr update /src/index.css, /src/components/layout/css/Navbar.css
+20.18.25 [vite] (client) hmr update /src/index.css, /src/components/layout/css/WhatsAppButton.css
+20.18.48 [vite] (client) hmr update /src/index.css, /src/components/sections/css/Hero.css
+20.18.48 [vite] (client) hmr update /src/index.css, /src/components/layout/css/Navbar.css
+20.18.48 [vite] (client) hmr update /src/index.css, /src/components/layout/css/Footer.css
+20.25.04 [vite] (client) hmr update /src/index.css, /src/components/sections/Hero.tsx
+20.25.04 [vite] (client) hmr update /src/index.css, /src/components/sections/css/Hero.css
+20.25.04 [vite] (client) hmr update /src/index.css
+20.25.15 [vite] (client) hmr update /src/index.css, /src/components/sections/css/Pricing.css
+20.28.18 [vite] (client) hmr update /src/index.css, /src/components/sections/Hero.tsx
+20.28.25 [vite] (client) hmr update /src/index.css, /src/components/sections/Hero.tsx
+20.28.29 [vite] (client) hmr update /src/index.css, /src/components/sections/Hero.tsx
+20.28.30 [vite] (client) hmr update /src/index.css
+20.29.22 [vite] (client) hmr update /src/index.css
+20.29.22 [vite] (client) hmr update /src/index.css, /src/components/layout/css/Navbar.css
+20.33.37 [vite] (client) hmr update /src/index.css, /src/components/layout/Navbar.tsx
+20.33.37 [vite] (client) hmr update /src/index.css, /src/components/layout/css/Navbar.css
+20.33.44 [vite] (client) hmr update /src/index.css, /src/components/layout/css/Navbar.css

@@ -135,7 +135,7 @@
   background:
     radial-gradient(
       circle at 75% 30%,
-      rgba(216, 255, 99, 0.12),
+      rgba(244, 119, 24, 0.12),
       transparent 35%
     ),
     #20251c;
@@ -196,7 +196,7 @@
 }
 
 .mockup-avatar {
-  background: #d8ff63;
+  background: #f47718;
   padding: 8px;
   border-radius: 50%;
 }
@@ -359,11 +359,11 @@
   background:
     radial-gradient(
       circle at 50% 45%,
-      rgba(216, 255, 99, 0.1),
+      rgba(244, 119, 24, 0.1),
       transparent 45%
     ),
     #20211f;
-  color: #f4f3ef;
+  color: #f0ece8;
 }
 
 .mockup-creative {
