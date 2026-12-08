@@ -1,8 +1,8 @@
 
 .contact-section {
   padding: 120px 0;
-  background: #101114;
-  color: #f4f3ef;
+  background: #0b0b0a;
+  color: #f0ece8;
 }
 
 .contact-heading {
@@ -19,7 +19,7 @@
 }
 
 .contact-heading h2 span {
-  color: #d8ff63;
+  color: #f47718;
 }
 
 .contact-heading > p {
@@ -45,7 +45,7 @@
 
 .contact-info-top > span,
 .form-heading > span {
-  color: #d8ff63;
+  color: #f47718;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -77,13 +77,13 @@
   gap: 16px;
   padding: 20px 0;
   border-bottom: 1px solid #303136;
-  color: #f4f3ef;
+  color: #f0ece8;
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
 .contact-links a:hover {
-  color: #d8ff63;
+  color: #f47718;
 }
 
 .contact-link-icon {
@@ -149,11 +149,11 @@
 .form-group textarea {
   width: 100%;
   padding: 15px 16px;
-  background: #101114;
+  background: #0b0b0a;
   border: 1px solid #34353a;
   border-radius: 4px;
   outline: none;
-  color: #f4f3ef;
+  color: #f0ece8;
   font-family: inherit;
   font-size: 13px;
   transition: border-color 0.3s ease;
@@ -162,7 +162,7 @@
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  border-color: #d8ff63;
+  border-color: #f47718;
 }
 
 .form-group input::placeholder,
@@ -187,10 +187,10 @@
   gap: 12px;
   width: 100%;
   padding: 16px 20px;
-  background: #d8ff63;
+  background: #f47718;
   border: none;
   border-radius: 4px;
-  color: #101114;
+  color: #0b0b0a;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -275,7 +275,7 @@
   gap: 14px;
   margin-top: 24px;
   padding: 22px;
-  background: #101114;
+  background: #0b0b0a;
   border: 1px solid #34353a;
   border-radius: 6px;
 }
@@ -284,7 +284,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #d8ff63;
+  color: #f47718;
   font-size: 14px;
 }
 
@@ -314,18 +314,18 @@
 .contact-whatsapp-link {
   background: #202126;
   border: 1px solid #34353a;
-  color: #f4f3ef;
+  color: #f0ece8;
 }
 
 .contact-whatsapp-link:hover {
-  border-color: #d8ff63;
-  color: #d8ff63;
+  border-color: #f47718;
+  color: #f47718;
 }
 
 .contact-confirm-button {
-  background: #d8ff63;
+  background: #f47718;
   border: none;
-  color: #101114;
+  color: #0b0b0a;
 }
 
 .contact-confirm-button:hover {

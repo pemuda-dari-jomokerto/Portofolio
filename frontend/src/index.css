@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=DM+Sans:wght@400;500;600;700;800&family=Righteous&display=swap');
 @import "tailwindcss";
 @import "./styles/variables.css";
 
@@ -48,3 +48,75 @@ img {
   background: var(--color-lime);
   color: var(--color-dark);
 }
+
+/* Warm, playful 70s inspired finish */
+body {
+  background-image: radial-gradient(rgba(244, 119, 24, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+h1, h2, h3, .hero h1, .about-header h2, .services-heading h2,
+.portfolio-header h2, .pricing-header h2, .testimonials-header h2,
+.contact-heading h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+::selection { background: var(--color-sunshine); }
+
+.hero {
+  background-image: radial-gradient(ellipse at 82% 45%, rgba(244, 119, 24, 0.14), transparent 38%);
+}
+
+.hero h1 { position: relative; z-index: 1; }
+.hero h1 span { color: var(--color-sunshine); text-shadow: none; animation: none; }
+
+.hero-eyebrow {
+  padding: 9px 15px;
+  border: 1px solid rgba(244, 119, 24, .35);
+  border-radius: 999px;
+  background: rgba(244, 119, 24, .08);
+}
+
+.hero-primary, .navbar-contact, .contact-submit, .pricing-button {
+  border-radius: 999px;
+  box-shadow: 4px 5px 0 #7c310d;
+}
+
+.hero-primary:hover, .navbar-contact:hover, .pricing-button:hover {
+  background: var(--color-sunshine);
+  box-shadow: 2px 3px 0 #7c310d;
+  transform: translate(2px, 2px);
+}
+
+.navbar.scrolled {
+  background: rgba(17, 13, 11, .94);
+}
+
+.service-card, .member-card, .pricing-card, .testimonial-card,
+.contact-form, .contact-info-card {
+  border-radius: var(--radius-md);
+}
+
+.service-card { border-radius: 0; }
+.service-card:nth-child(3n + 2) { background: rgba(244, 119, 24, .035); }
+.service-icon { border-radius: 18px 50% 50% 50%; }
+.service-card:hover .service-icon { transform: rotate(8deg) scale(1.06); }
+
+.project-image-link, .project-visual { border-radius: var(--radius-lg); }
+.project-open { border-radius: 18px 50% 50% 50%; }
+.member-card, .pricing-card, .testimonial-card, .contact-form {
+  box-shadow: 5px 6px 0 rgba(124, 49, 13, .42);
+}
+
+.member-visual { border-radius: var(--radius-md) var(--radius-md) 0 0; }
+.member-initials { font-family: var(--font-display); font-size: 76px; }
+
+.footer { background: #17100d; }
+.footer-cta, .about-footer a, .services-footer a { color: var(--color-sunshine); }
+
+@media (max-width: 768px) {
+  .member-card, .pricing-card, .testimonial-card, .contact-form { box-shadow: 3px 4px 0 rgba(124, 49, 13, .42); }
+}
+

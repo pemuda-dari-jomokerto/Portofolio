@@ -2,8 +2,8 @@
 .portfolio-detail-page {
   min-height: 100vh;
   padding: 120px 0 80px;
-  background: #101114;
-  color: #f4f3ef;
+  background: #0b0b0a;
+  color: #f0ece8;
 }
 
 /* Back navigation */
@@ -17,7 +17,7 @@
 }
 
 .detail-back-link:hover {
-  color: #d8ff63;
+  color: #f47718;
 }
 
 /* Project introduction */
@@ -28,7 +28,7 @@
 
 .detail-eyebrow {
   display: inline-block;
-  color: #d8ff63;
+  color: #f47718;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -37,7 +37,7 @@
 
 .detail-hero h1 {
   margin: 15px 0 17px;
-  color: #f4f3ef;
+  color: #f0ece8;
   font-size: clamp(2.2rem, 5vw, 3.8rem);
   line-height: 1.08;
   letter-spacing: -0.055em;
@@ -63,7 +63,7 @@
   background:
     radial-gradient(
       circle at 50% 45%,
-      rgba(216, 255, 99, 0.11),
+      rgba(244, 119, 24, 0.11),
       transparent 48%
     ),
     #191b1f;
@@ -75,7 +75,7 @@
 }
 
 .detail-preview-content span {
-  color: #d8ff63;
+  color: #f47718;
   font-size: 0.67rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -83,7 +83,7 @@
 
 .detail-preview-content h2 {
   margin-top: 15px;
-  color: #f4f3ef;
+  color: #f0ece8;
   font-size: clamp(1.8rem, 4vw, 3rem);
   letter-spacing: -0.045em;
 }
@@ -98,7 +98,7 @@
 }
 
 .detail-information span {
-  color: #d8ff63;
+  color: #f47718;
   font-size: 0.67rem;
   font-weight: 600;
   letter-spacing: 0.13em;
@@ -106,7 +106,7 @@
 
 .detail-information h3 {
   margin-top: 10px;
-  color: #f4f3ef;
+  color: #f0ece8;
   font-size: 0.9rem;
   line-height: 1.6;
   font-weight: 500;
@@ -123,7 +123,7 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: #d8ff63;
+  color: #f47718;
   font-size: 0.88rem;
   transition: gap 0.3s ease;
 }
@@ -138,12 +138,12 @@
   align-items: center;
   min-height: 75vh;
   padding: 130px 0 80px;
-  background: #101114;
-  color: #f4f3ef;
+  background: #0b0b0a;
+  color: #f0ece8;
 }
 
 .portfolio-detail-error span {
-  color: #d8ff63;
+  color: #f47718;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.15em;

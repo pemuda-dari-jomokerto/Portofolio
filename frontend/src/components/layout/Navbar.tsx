@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
+import brandLogo from '../../assets/Kaboomi.png';
 import './css/Navbar.css';
 
 const navigation = [
@@ -48,7 +49,7 @@ export default function Navbar() {
           className="navbar-logo"
           onClick={() => setMenuOpen(false)}
         >
-          YOUR<span>STUDIO.</span>
+          <img src={brandLogo} alt="Kaboomi Studios" className="brand-logo-image" />
         </a>
 
         <nav
@@ -76,7 +77,7 @@ export default function Navbar() {
         </a>
 
         <button
-          className="navbar-menu"
+          className={`navbar-menu ${menuOpen ? 'active' : ''}`}
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
           aria-expanded={menuOpen}

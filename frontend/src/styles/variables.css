@@ -1,19 +1,23 @@
 
 :root {
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
 
-  --color-dark: #101114;
-  --color-lime: #D8FF63;
-  --color-light: #F4F3EF;
-  --color-gray: #A1A1AA;
-  --color-border: rgba(255, 255, 255, 0.12);
+  --color-dark: #110d0b;
+  --color-lime: #f47718;
+  --color-orange: #f47718;
+  --color-light: #fff2df;
+  --color-gray: #c2afa0;
+  --color-border: rgba(255, 242, 223, 0.16);
+  --color-sunshine: #ffc45c;
+  --color-rose: #ee9278;
 
-  --font-heading: 'Inter', sans-serif;
+  --font-heading: 'DM Sans', sans-serif;
+  --font-display: 'Bowlby One SC', sans-serif;
 
   --container-width: 1200px;
   --section-spacing: 120px;
 
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  --radius-sm: 12px;
+  --radius-md: 24px;
+  --radius-lg: 36px;
 }

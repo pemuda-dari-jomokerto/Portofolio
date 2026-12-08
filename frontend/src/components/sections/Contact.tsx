@@ -100,7 +100,7 @@ function Contact() {
 
       // 2. Buat pesan WhatsApp
       const whatsappMessage = `
-Halo! Saya tertarik untuk menggunakan layanan YOURSTUDIO.
+Halo! Saya tertarik untuk menggunakan layanan KABOOM! STUDIOS.
 
 Berikut informasi proyek saya:
 

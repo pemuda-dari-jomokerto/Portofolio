@@ -1,16 +1,18 @@
 
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import penguins from '../../assets/kaboomi-penguins.png';
 import './css/Hero.css';
 
 export default function Hero() {
   return (
     <section className="hero" id="home">
+      <img className="hero-penguins" src={penguins} alt="" aria-hidden="true" />
       <div className="container hero-container">
         <div className="hero-content">
-          <span className="hero-eyebrow">
+          {/* <span className="hero-eyebrow">
             <span className="hero-dot" />
             DIGITAL CREATIVE STUDIO
-          </span>
+          </span> */}
 
           <h1>
             We build digital

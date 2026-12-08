@@ -71,13 +71,13 @@
 
 .pricing-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(216, 255, 99, 0.45);
-  background: rgba(216, 255, 99, 0.025);
+  border-color: rgba(244, 119, 24, 0.45);
+  background: rgba(244, 119, 24, 0.025);
 }
 
 .pricing-popular {
   border-color: var(--color-lime);
-  background: rgba(216, 255, 99, 0.035);
+  background: rgba(244, 119, 24, 0.035);
 }
 
 .pricing-popular:hover {
