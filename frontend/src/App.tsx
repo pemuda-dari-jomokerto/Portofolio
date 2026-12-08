@@ -8,6 +8,7 @@ import Portfolio from './components/sections/Portfolio';
 import Pricing from './components/sections/Pricing';
 import About from './components/sections/About';
 import Contact from './components/sections/Contact';
+import Testimonials from './components/sections/Testimonials';
 
 import './App.css';
 
@@ -21,6 +22,7 @@ function App() {
         <Services />
         <Portfolio />
         <Pricing />
+        <Testimonials />
         <About />
         <Contact />
       </main>
