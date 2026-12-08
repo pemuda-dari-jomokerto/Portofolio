@@ -1,62 +1,215 @@
 
+import { useState, type FormEvent } from "react";
+
 import {
   ArrowUpRight,
   Mail,
   MessageCircle,
   Camera,
   Send,
+  CheckCircle2,
 } from "lucide-react";
 
 import "./css/Contact.css";
 
-// Gunakan format internasional tanpa +, spasi, atau tanda -
+// API Backend
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:3000";
+
+// WhatsApp
 const WHATSAPP_NUMBER = "6285798162625";
 
 const DIRECT_MESSAGE =
   "Halo! Saya tertarik dengan layanan website Anda. Boleh saya bertanya lebih lanjut?";
 
-// Link WhatsApp untuk tombol chat langsung
 const whatsappDirectUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   DIRECT_MESSAGE
 )}`;
 
 function Contact() {
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isConfirming, setIsConfirming] = useState(false);
+
+  const [feedback, setFeedback] = useState("");
+  const [feedbackType, setFeedbackType] = useState<
+    "success" | "error" | ""
+  >("");
+
+  // Menyimpan ID lead yang masih pending
+  const [pendingLeadId, setPendingLeadId] = useState<string | null>(null);
+
+  // Menyimpan URL WhatsApp untuk dibuka kembali
+  const [pendingWhatsappUrl, setPendingWhatsappUrl] = useState("");
+
+  // Status konfirmasi
+  const [isConfirmed, setIsConfirmed] = useState(false);
+
+  const handleSubmit = async (
+    event: FormEvent<HTMLFormElement>
+  ) => {
     event.preventDefault();
+
+    if (isSubmitting || isConfirming) return;
 
     const form = event.currentTarget;
     const formData = new FormData(form);
 
-    const name = String(formData.get("name") || "").trim();
-    const email = String(formData.get("email") || "").trim();
-    const service = String(formData.get("service") || "").trim();
-    const message = String(formData.get("message") || "").trim();
+    const leadData = {
+      nama: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      layanan: String(formData.get("service") || "").trim(),
+      detail_proyek: String(formData.get("message") || "").trim(),
+    };
 
-    const whatsappMessage = `
+    // Buka tab kosong saat interaksi pengguna
+    // untuk mengurangi kemungkinan popup diblokir
+    const whatsappWindow = window.open("about:blank", "_blank");
+
+    setIsSubmitting(true);
+    setFeedback("");
+    setFeedbackType("");
+    setIsConfirmed(false);
+    setPendingLeadId(null);
+    setPendingWhatsappUrl("");
+
+    try {
+      // 1. Simpan lead dengan status pending
+      const response = await fetch(`${API_URL}/api/leads`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(leadData),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.errors?.[0]?.message ||
+            result.message ||
+            "Gagal menyimpan data. Silakan coba lagi."
+        );
+      }
+
+      const leadId = result.data?.id;
+
+      if (!leadId) {
+        throw new Error("ID data tidak ditemukan dari server.");
+      }
+
+      // 2. Buat pesan WhatsApp
+      const whatsappMessage = `
 Halo! Saya tertarik untuk menggunakan layanan YOURSTUDIO.
 
 Berikut informasi proyek saya:
 
-Nama: ${name}
-Email: ${email}
-Layanan: ${service}
+Nama: ${leadData.nama}
+Email: ${leadData.email}
+Layanan: ${leadData.layanan}
 
 Detail Proyek:
-${message}
+${leadData.detail_proyek}
 
 Saya ingin berdiskusi lebih lanjut mengenai proyek ini. Terima kasih!
-    `.trim();
+      `.trim();
 
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      whatsappMessage
-    )}`;
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+        whatsappMessage
+      )}`;
 
-    // Membuka WhatsApp di tab baru
-    const whatsappWindow = window.open(whatsappUrl, "_blank");
+      // 3. Simpan ID dan URL untuk proses konfirmasi
+      setPendingLeadId(leadId);
+      setPendingWhatsappUrl(whatsappUrl);
 
-    // Mencegah halaman WhatsApp mengakses halaman website kita
-    if (whatsappWindow) {
-      whatsappWindow.opener = null;
+      // 4. Arahkan tab ke WhatsApp
+      if (whatsappWindow) {
+        whatsappWindow.location.href = whatsappUrl;
+        whatsappWindow.opener = null;
+      }
+
+      // 5. Berikan informasi kepada pengunjung
+      setFeedback(
+        whatsappWindow
+          ? "Data tersimpan sementara. Silakan kirim pesan melalui WhatsApp, lalu kembali ke halaman ini untuk konfirmasi."
+          : "Data tersimpan sementara. Browser memblokir tab WhatsApp. Gunakan tautan di bawah untuk melanjutkan."
+      );
+
+      setFeedbackType("success");
+
+      // 6. Kosongkan formulir
+      form.reset();
+
+    } catch (error) {
+      console.error("Contact Form Error:", error);
+
+      // Tutup tab kosong jika proses gagal
+      if (whatsappWindow && !whatsappWindow.closed) {
+        whatsappWindow.close();
+      }
+
+      setFeedback(
+        error instanceof Error
+          ? error.message
+          : "Terjadi kesalahan. Silakan coba lagi."
+      );
+
+      setFeedbackType("error");
+
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // Konfirmasi bahwa pengunjung sudah mengirim pesan
+  const handleConfirmSubmission = async () => {
+    if (!pendingLeadId || isConfirming || isConfirmed) return;
+
+    setIsConfirming(true);
+    setFeedback("");
+    setFeedbackType("");
+
+    try {
+      const response = await fetch(
+        `${API_URL}/api/leads/${encodeURIComponent(pendingLeadId)}/confirm`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || "Gagal mengonfirmasi pesan."
+        );
+      }
+
+      setIsConfirmed(true);
+      setPendingLeadId(null);
+
+      setFeedback(
+        "Konfirmasi berhasil! Terima kasih sudah menghubungi kami. Kami akan meninjau proyek Anda."
+      );
+
+      setFeedbackType("success");
+
+    } catch (error) {
+      console.error("Lead Confirmation Error:", error);
+
+      setFeedback(
+        error instanceof Error
+          ? error.message
+          : "Terjadi kesalahan saat mengonfirmasi pesan."
+      );
+
+      setFeedbackType("error");
+
+    } finally {
+      setIsConfirming(false);
     }
   };
 
@@ -129,7 +282,11 @@ Saya ingin berdiskusi lebih lanjut mengenai proyek ini. Terima kasih!
                 <ArrowUpRight size={19} />
               </a>
 
-              <a href="#" target="_blank" rel="noopener noreferrer">
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <span className="contact-link-icon">
                   <Camera size={19} />
                 </span>
@@ -154,7 +311,9 @@ Saya ingin berdiskusi lebih lanjut mengenai proyek ini. Terima kasih!
             </div>
 
             <div className="form-group">
-              <label htmlFor="contact-name">Your Name</label>
+              <label htmlFor="contact-name">
+                Your Name
+              </label>
 
               <input
                 id="contact-name"
@@ -169,7 +328,9 @@ Saya ingin berdiskusi lebih lanjut mengenai proyek ini. Terima kasih!
             </div>
 
             <div className="form-group">
-              <label htmlFor="contact-email">Email Address</label>
+              <label htmlFor="contact-email">
+                Email Address
+              </label>
 
               <input
                 id="contact-email"
@@ -223,14 +384,88 @@ Saya ingin berdiskusi lebih lanjut mengenai proyek ini. Terima kasih!
               />
             </div>
 
-            <button type="submit" className="contact-submit">
-              Send Message
+            <button
+              type="submit"
+              className="contact-submit"
+              disabled={isSubmitting || isConfirming || !!pendingLeadId}
+            >
+              {isSubmitting ? "Sending..." : "Send Message"}
+
               <Send size={17} />
             </button>
 
+            {feedback && (
+              <p
+                role="status"
+                aria-live="polite"
+                className={`form-feedback ${feedbackType}`}
+              >
+                {feedback}
+              </p>
+            )}
+
+            {/* WhatsApp dan konfirmasi */}
+            {pendingLeadId && !isConfirmed && (
+              <div className="contact-confirmation">
+                <div className="confirmation-heading">
+                  <MessageCircle size={20} />
+
+                  <strong>
+                    Selesaikan proses kontak
+                  </strong>
+                </div>
+
+                <p>
+                  Kirim pesan melalui WhatsApp terlebih dahulu.
+                  Setelah selesai, kembali ke halaman ini dan
+                  tekan tombol konfirmasi.
+                </p>
+
+                <a
+                  href={pendingWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-whatsapp-link"
+                >
+                  Buka WhatsApp Kembali
+                  <ArrowUpRight size={16} />
+                </a>
+
+                <button
+                  type="button"
+                  className="contact-confirm-button"
+                  onClick={handleConfirmSubmission}
+                  disabled={isConfirming}
+                >
+                  {isConfirming
+                    ? "Confirming..."
+                    : "Saya sudah mengirim pesan"}
+
+                  <CheckCircle2 size={17} />
+                </button>
+
+                <small>
+                  Jangan tekan konfirmasi jika kamu belum
+                  mengirim pesan WhatsApp.
+                </small>
+              </div>
+            )}
+
+            {isConfirmed && (
+              <div className="confirmation-success">
+                <CheckCircle2 size={20} />
+
+                <span>
+                  Pesan berhasil dikonfirmasi.
+                </span>
+              </div>
+            )}
+
             <p className="form-note">
-              Your project details will be prepared in WhatsApp.
-              You can review your message before sending it.
+              Your project details will be temporarily stored
+              until you confirm your WhatsApp submission.
+              Unconfirmed submissions are automatically deleted
+              after 24 hours.
             </p>
           </form>
         </div>

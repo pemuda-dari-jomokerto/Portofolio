@@ -246,3 +246,113 @@
     font-size: 21px;
   }
 }
+
+
+.form-feedback {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.form-feedback.success {
+  color: #8fcf45;
+}
+
+.form-feedback.error {
+  color: #ff7070;
+}
+
+.contact-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* WhatsApp confirmation */
+.contact-confirmation {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 22px;
+  background: #101114;
+  border: 1px solid #34353a;
+  border-radius: 6px;
+}
+
+.confirmation-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d8ff63;
+  font-size: 14px;
+}
+
+.contact-confirmation > p {
+  color: #999a9e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.contact-whatsapp-link,
+.contact-confirm-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.contact-whatsapp-link {
+  background: #202126;
+  border: 1px solid #34353a;
+  color: #f4f3ef;
+}
+
+.contact-whatsapp-link:hover {
+  border-color: #d8ff63;
+  color: #d8ff63;
+}
+
+.contact-confirm-button {
+  background: #d8ff63;
+  border: none;
+  color: #101114;
+}
+
+.contact-confirm-button:hover {
+  background: #e5ff9b;
+}
+
+.contact-confirm-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contact-confirmation > small {
+  color: #77787d;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.confirmation-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 15px;
+  background: rgba(143, 207, 69, 0.08);
+  border: 1px solid rgba(143, 207, 69, 0.25);
+  border-radius: 4px;
+  color: #8fcf45;
+  font-size: 13px;
+}
