@@ -1,42 +1,8 @@
 
 import { ArrowUpRight, ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { projects } from '../../data/projects';
 import './css/Portfolio.css';
-
-const projects = [
-  {
-    number: '01',
-    name: 'Sandwicharge',
-    category: 'Web Application',
-    description:
-      'A digital financial platform designed to simplify personal financial management.',
-    tags: ['React', 'Supabase', 'UI/UX'],
-    type: 'featured',
-    visual: 'sandwicharge',
-    status: 'Development Project',
-  },
-  {
-    number: '02',
-    name: 'Commerce Experience',
-    category: 'E-Commerce',
-    description:
-      'A modern shopping experience with a clean product presentation.',
-    tags: ['Web Design', 'E-Commerce'],
-    type: 'concept',
-    visual: 'commerce',
-    status: 'Concept Project',
-  },
-  {
-    number: '03',
-    name: 'Creative Direction',
-    category: 'Landing Page',
-    description:
-      'A visual landing page concept for a modern digital brand.',
-    tags: ['Landing Page', 'Responsive'],
-    type: 'concept',
-    visual: 'creative',
-    status: 'Concept Project',
-  },
-];
 
 function ProjectVisual({ visual }: { visual: string }) {
   return (
@@ -139,7 +105,6 @@ export default function Portfolio() {
   return (
     <section className="portfolio-section" id="works">
       <div className="container">
-
         <div className="portfolio-header">
           <div>
             <span className="portfolio-eyebrow">
@@ -161,53 +126,68 @@ export default function Portfolio() {
         </div>
 
         <div className="portfolio-grid">
-          {projects.map((project) => (
-            <article
-              className={`project-card project-${project.type}`}
-              key={project.number}
-            >
-              <a
-                href="#contact"
-                className="project-image-link"
-                aria-label={`Discuss a project like ${project.name}`}
+          {projects.map((project, index) => {
+            const visual = ['sandwicharge', 'commerce', 'creative'][index];
+
+            return (
+              <article
+                className={`project-card ${
+                  index === 0 ? 'project-featured' : 'project-concept'
+                }`}
+                key={project.slug}
               >
-                <ProjectVisual visual={project.visual} />
+                <Link
+                  to={`/portfolio/${project.slug}`}
+                  className="project-image-link"
+                  aria-label={`View ${project.title} project details`}
+                >
+                  <ProjectVisual visual={visual} />
 
-                <span className="project-open">
-                  <ExternalLink size={19} />
-                </span>
-              </a>
+                  <span className="project-open">
+                    <ExternalLink size={19} />
+                  </span>
+                </Link>
 
-              <div className="project-information">
-                <div className="project-title-row">
-                  <div>
-                    <span className="project-number">
-                      / {project.number} · {project.category}
-                    </span>
+                <div className="project-information">
+                  <div className="project-title-row">
+                    <div>
+                      <span className="project-number">
+                        / {String(index + 1).padStart(2, '0')} · {project.category}
+                      </span>
 
-                    <h3>{project.name}</h3>
+                      <h3>
+                        <Link to={`/portfolio/${project.slug}`}>
+                          {project.title}
+                        </Link>
+                      </h3>
+                    </div>
+
+                    <Link
+                      to={`/portfolio/${project.slug}`}
+                      aria-label={`Open ${project.title}`}
+                    >
+                      <ArrowUpRight
+                        className="project-title-arrow"
+                        size={22}
+                      />
+                    </Link>
                   </div>
 
-                  <ArrowUpRight
-                    className="project-title-arrow"
-                    size={22}
-                  />
+                  <p>{project.description}</p>
+
+                  <div className="project-tags">
+                    {project.technologies.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+
+                  <span className="project-status">
+                    {project.status}
+                  </span>
                 </div>
-
-                <p>{project.description}</p>
-
-                <div className="project-tags">
-                  {project.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
-
-                <span className="project-status">
-                  {project.status}
-                </span>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
 
         <div className="portfolio-footer">
@@ -218,7 +198,6 @@ export default function Portfolio() {
             <ArrowUpRight size={17} />
           </a>
         </div>
-
       </div>
     </section>
   );

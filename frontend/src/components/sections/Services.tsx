@@ -9,64 +9,22 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 
+import { services } from '../../data/services';
 import './css/Services.css';
 
-const services = [
-  {
-    number: '01',
-    title: 'Website Development',
-    description:
-      'Modern, responsive, and high-performance websites built to support your business goals.',
-    icon: Code2,
-    tags: ['React', 'TypeScript', 'Responsive'],
-  },
-  {
-    number: '02',
-    title: 'UI/UX Design',
-    description:
-      'Thoughtful interfaces and user experiences that make your digital product intuitive and engaging.',
-    icon: Palette,
-    tags: ['Wireframe', 'Prototyping', 'Design'],
-  },
-  {
-    number: '03',
-    title: 'Landing Page',
-    description:
-      'Focused landing pages designed to introduce your brand, present your offer, and convert visitors.',
-    icon: PanelsTopLeft,
-    tags: ['Business', 'Campaign', 'Conversion'],
-  },
-  {
-    number: '04',
-    title: 'E-Commerce',
-    description:
-      'Online stores with organized product displays and practical shopping experiences.',
-    icon: ShoppingCart,
-    tags: ['Online Store', 'Products', 'Checkout'],
-  },
-  {
-    number: '05',
-    title: 'Backend & Database',
-    description:
-      'Reliable application logic, database structures, and API integrations for your digital products.',
-    icon: Database,
-    tags: ['API', 'Database', 'Integration'],
-  },
-  {
-    number: '06',
-    title: 'Website Maintenance',
-    description:
-      'Ongoing updates, bug fixes, performance improvements, and technical support for your website.',
-    icon: Settings,
-    tags: ['Updates', 'Bug Fixes', 'Support'],
-  },
-];
+const serviceIcons = {
+  code: Code2,
+  palette: Palette,
+  layout: PanelsTopLeft,
+  'shopping-cart': ShoppingCart,
+  database: Database,
+  settings: Settings,
+};
 
 export default function Services() {
   return (
     <section className="services-section" id="services">
       <div className="container">
-
         <div className="services-header">
           <div className="services-heading">
             <span className="services-eyebrow">
@@ -89,7 +47,10 @@ export default function Services() {
 
         <div className="services-grid">
           {services.map((service) => {
-            const Icon = service.icon;
+            const Icon =
+              serviceIcons[
+                service.icon as keyof typeof serviceIcons
+              ];
 
             return (
               <article
@@ -131,12 +92,12 @@ export default function Services() {
 
         <div className="services-footer">
           <span>HAVE A DIFFERENT IDEA?</span>
+
           <a href="#contact">
             Let's discuss your project
             <ArrowUpRight size={17} />
           </a>
         </div>
-
       </div>
     </section>
   );

@@ -4,12 +4,12 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 import './css/Navbar.css';
 
 const navigation = [
-  { label: 'Home', href: '#home' },
-  { label: 'Services', href: '#services' },
-  { label: 'Works', href: '#works' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Testimonials', href: '#testimonials' },
-  { label: 'About', href: '#about' },
+  { label: 'Home', href: '/#home' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Works', href: '/#works' },
+  { label: 'Pricing', href: '/#pricing' },
+  { label: 'Testimonials', href: '/#testimonials' },
+  { label: 'About', href: '/#about' },
 ];
 
 export default function Navbar() {
@@ -23,7 +23,9 @@ export default function Navbar() {
 
     handleScroll();
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll, {
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -42,7 +44,7 @@ export default function Navbar() {
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-inner">
         <a
-          href="#home"
+          href="/#home"
           className="navbar-logo"
           onClick={() => setMenuOpen(false)}
         >
@@ -50,6 +52,7 @@ export default function Navbar() {
         </a>
 
         <nav
+          id="mobile-navigation"
           className={`navbar-links ${menuOpen ? 'active' : ''}`}
           aria-label="Main navigation"
         >
@@ -65,7 +68,7 @@ export default function Navbar() {
         </nav>
 
         <a
-          href="#contact"
+          href="/#contact"
           className="navbar-contact"
           onClick={() => setMenuOpen(false)}
         >
