@@ -1,0 +1,716 @@
+/* ========================================
+   TEAM SECTION
+======================================== */
+
+.team-section {
+  position: relative;
+  overflow: hidden;
+  padding: 130px 0;
+  background: var(--color-dark);
+  color: var(--color-light);
+}
+
+.team-container {
+  position: relative;
+  z-index: 1;
+  width: min(1240px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+/* ========================================
+   HEADING
+======================================== */
+
+.team-heading {
+  margin-bottom: 65px;
+}
+
+.team-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 42px;
+  color: var(--color-gray);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.team-eyebrow-line {
+  width: 32px;
+  height: 1px;
+  background: var(--color-lime);
+}
+
+.team-heading-content {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.team-heading-main {
+  min-width: 0;
+}
+
+.team-heading h2 {
+  margin: 0;
+  color: var(--color-light);
+  font-size: clamp(48px, 7.5vw, 76px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -1px;
+}
+
+.team-heading h2 span {
+  color: var(--color-lime);
+  text-shadow: none;
+}
+
+.team-heading-main > p {
+  max-width: 490px;
+  margin: 30px 0 0;
+  color: var(--color-gray);
+  font-size: 15px;
+  line-height: 2;
+  letter-spacing: 0.2px;
+}
+
+.team-heading-count {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding-bottom: 12px;
+}
+
+.team-heading-count span {
+  color: var(--color-lime);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.team-heading-count small {
+  color: var(--color-gray);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+/* ========================================
+   TEAM GRID
+======================================== */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.team-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background: var(--color-dark);
+  color: var(--color-light);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--color-lime);
+}
+
+.team-card:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   TEAM IMAGES
+======================================== */
+
+.team-card-image {
+  position: relative;
+  height: 310px;
+  overflow: hidden;
+  background: var(--color-dark);
+}
+
+.team-penguin-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.team-card:hover .team-penguin-image {
+  transform: scale(1.06);
+}
+
+/* Image placeholders */
+
+.team-image-placeholder {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--color-dark);
+}
+
+.team-image-placeholder > span {
+  font-size: 100px;
+  line-height: 1;
+}
+
+.team-image-placeholder small {
+  color: var(--color-lime);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.team-penguin-placeholder {
+  transition: transform 0.6s ease;
+}
+
+.team-card:hover .team-penguin-placeholder {
+  transform: scale(1.04);
+}
+
+/* ========================================
+   PERSON AVATAR
+======================================== */
+
+.team-person-avatar {
+  position: absolute;
+  right: 15px;
+  bottom: 18px;
+  display: flex;
+  width: 66px;
+  height: 66px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid var(--color-lime);
+  border-radius: 50%;
+  background: var(--color-dark);
+  color: var(--color-lime);
+  font-size: 17px;
+  font-weight: 700;
+  box-shadow: 3px 4px 0 #7c310d;
+  transition: transform 0.35s ease;
+}
+
+.team-card:hover .team-person-avatar {
+  transform: scale(1.08);
+}
+
+.team-person-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-card-number {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  color: var(--color-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.team-card-open {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-dark);
+  color: var(--color-light);
+  opacity: 0;
+  transform: translate(-5px, 5px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.team-card:hover .team-card-open {
+  opacity: 1;
+  transform: translate(0, 0);
+  background: var(--color-lime);
+  color: var(--color-dark);
+}
+
+/* ========================================
+   CARD INFORMATION
+======================================== */
+
+.team-card-info {
+  display: flex;
+  min-height: 130px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 23px 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.team-card-role {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--color-lime);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.team-card-info h3 {
+  margin: 0;
+  color: var(--color-light);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+.team-card:hover .team-card-info h3 {
+  color: var(--color-lime);
+}
+
+.team-card-info p {
+  margin: 7px 0 0;
+  color: var(--color-gray);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.team-card-index {
+  align-self: flex-end;
+  color: var(--color-gray);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   MEMBER BIO
+======================================== */
+
+.team-bio {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 65px;
+  padding: 55px;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background: var(--color-dark);
+  animation: teamBioEnter 0.45s ease both;
+}
+
+@keyframes teamBioEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.team-bio-close {
+  position: absolute;
+  top: 25px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-lime);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.team-bio-close:hover {
+  color: var(--color-light);
+  transform: translateX(-4px);
+}
+
+/* Bio images */
+
+.team-bio-images {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 15px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.team-bio-penguin,
+.team-bio-person {
+  position: relative;
+  min-width: 0;
+  height: 390px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--color-dark);
+}
+
+.team-bio-penguin img,
+.team-bio-person img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-bio-penguin .team-image-placeholder,
+.team-bio-person .team-image-placeholder {
+  height: 100%;
+}
+
+.team-bio-person .team-person-placeholder > span {
+  display: flex;
+  width: 90px;
+  height: 90px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-lime);
+  border-radius: 50%;
+  color: var(--color-lime);
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.team-bio-image-label {
+  position: absolute;
+  bottom: 17px;
+  left: 17px;
+  padding: 9px 12px;
+  background: var(--color-dark);
+  color: var(--color-lime);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* Bio content */
+
+.team-bio-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 30px;
+}
+
+.team-bio-eyebrow {
+  color: var(--color-lime);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.team-bio-content h3 {
+  margin: 22px 0 5px;
+  color: var(--color-light);
+  font-size: clamp(3rem, 5vw, 5rem);
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.team-bio-realname {
+  margin: 8px 0 18px;
+  color: var(--color-gray);
+  font-size: 17px;
+}
+
+.team-bio-role {
+  align-self: flex-start;
+  padding: 9px 14px;
+  border: 1px solid var(--color-lime);
+  color: var(--color-lime);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.team-bio-description {
+  margin: 30px 0;
+  color: var(--color-gray);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.team-bio-personality {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.team-bio-personality span {
+  color: var(--color-gray);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.team-bio-personality strong {
+  color: var(--color-lime);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1024px) {
+  .team-section {
+    padding: 105px 0;
+  }
+
+  .team-container {
+    width: min(100% - 60px, 900px);
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .team-card-image {
+    height: 320px;
+  }
+
+  .team-card-info {
+    min-height: 120px;
+    padding: 22px 19px;
+  }
+
+  .team-card-info h3 {
+    font-size: 22px;
+  }
+
+  .team-person-avatar {
+    width: 65px;
+    height: 65px;
+  }
+
+  .team-bio {
+    gap: 35px;
+    padding: 40px;
+  }
+
+  .team-bio-penguin,
+  .team-bio-person {
+    height: 330px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+  .team-section {
+    padding: 85px 0;
+  }
+
+  .team-container {
+    width: calc(100% - 40px);
+  }
+
+  .team-heading {
+    margin-bottom: 40px;
+  }
+
+  .team-eyebrow {
+    margin-bottom: 30px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .team-heading-content {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .team-heading h2 {
+    font-size: clamp(41px, 10vw, 58px);
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+
+  .team-heading-main > p {
+    margin-top: 25px;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .team-heading-count {
+    padding-top: 8px;
+  }
+
+  .team-heading-count span {
+    font-size: 32px;
+  }
+
+  .team-heading-count small {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .team-card-image {
+    height: min(390px, 95vw);
+  }
+
+  .team-card-info {
+    min-height: 115px;
+    padding: 22px;
+  }
+
+  .team-card-info h3 {
+    font-size: 24px;
+  }
+
+  .team-card-open {
+    opacity: 1;
+    transform: none;
+    border-color: var(--color-border);
+  }
+
+  .team-person-avatar {
+    width: 72px;
+    height: 72px;
+  }
+
+  /* Bio mobile */
+
+  .team-bio {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 55px 20px 25px;
+  }
+
+  .team-bio-close {
+    top: 13px;
+    right: 18px;
+    font-size: 9px;
+  }
+
+  .team-bio-images {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .team-bio-penguin,
+  .team-bio-person {
+    height: 250px;
+  }
+
+  .team-bio-content {
+    padding-top: 0;
+  }
+
+  .team-bio-content h3 {
+    margin-top: 15px;
+    font-size: 3.2rem;
+  }
+
+  .team-bio-realname {
+    font-size: 15px;
+  }
+
+  .team-bio-description {
+    margin: 22px 0;
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 420px) {
+  .team-container {
+    width: calc(100% - 30px);
+  }
+
+  .team-heading h2 {
+    font-size: 41px;
+    line-height: 1.2;
+  }
+
+  .team-heading-count span {
+    font-size: 27px;
+  }
+
+  .team-card-image {
+    height: 310px;
+  }
+
+  .team-bio-penguin,
+  .team-bio-person {
+    height: 205px;
+  }
+
+  .team-bio-content h3 {
+    font-size: 2.7rem;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .team-card,
+  .team-penguin-image,
+  .team-person-avatar,
+  .team-card-open {
+    transition: none !important;
+  }
+
+  .team-bio {
+    animation: none;
+  }
+}

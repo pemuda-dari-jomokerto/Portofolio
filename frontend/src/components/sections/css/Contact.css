@@ -11,10 +11,10 @@
 }
 
 .contact-heading h2 {
-  margin: 28px 0 20px;
+  margin: 32px 0 26px;
   font-size: clamp(3.5rem, 8vw, 7rem);
-  line-height: 0.95;
-  letter-spacing: -5px;
+  line-height: 1.15;
+  letter-spacing: -2.5px;
   font-weight: 700;
 }
 
@@ -26,7 +26,8 @@
   max-width: 470px;
   color: #999a9e;
   font-size: 16px;
-  line-height: 1.8;
+  line-height: 2;
+  letter-spacing: 0.2px;
 }
 
 .contact-content {
@@ -48,21 +49,22 @@
   color: #f47718;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 2.2px;
 }
 
 .contact-info-top h3 {
-  margin: 22px 0 16px;
+  margin: 26px 0 20px;
   font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.1;
-  letter-spacing: -1.5px;
+  line-height: 1.25;
+  letter-spacing: -1px;
 }
 
 .contact-info-top p {
   max-width: 390px;
   color: #999a9e;
-  line-height: 1.8;
+  line-height: 2;
   font-size: 14px;
+  letter-spacing: 0.15px;
 }
 
 .contact-links {
@@ -74,8 +76,8 @@
 .contact-links a {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 20px 0;
+  gap: 18px;
+  padding: 23px 0;
   border-bottom: 1px solid #303136;
   color: #f0ece8;
   text-decoration: none;
@@ -94,61 +96,65 @@
   height: 46px;
   border: 1px solid #34353a;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .contact-links a > span:nth-child(2) {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 5px;
+  gap: 7px;
 }
 
 .contact-links small {
   color: #85868b;
   font-size: 10px;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.7px;
 }
 
 .contact-links strong {
   font-size: 14px;
   font-weight: 500;
+  letter-spacing: 0.2px;
 }
 
 .contact-form {
-  padding: 38px;
+  padding: 42px;
   background: #191a1e;
   border: 1px solid #303136;
   border-radius: 8px;
 }
 
 .form-heading {
-  margin-bottom: 35px;
+  margin-bottom: 40px;
 }
 
 .form-heading h3 {
-  margin-top: 12px;
+  margin-top: 16px;
   font-size: 25px;
-  letter-spacing: -0.7px;
+  line-height: 1.4;
+  letter-spacing: -0.4px;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 23px;
+  gap: 12px;
+  margin-bottom: 26px;
 }
 
 .form-group label {
   color: #d8d8d5;
   font-size: 13px;
   font-weight: 500;
+  letter-spacing: 0.2px;
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
   width: 100%;
-  padding: 15px 16px;
+  padding: 17px 16px;
   background: #0b0b0a;
   border: 1px solid #34353a;
   border-radius: 4px;
@@ -156,6 +162,8 @@
   color: #f0ece8;
   font-family: inherit;
   font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0.2px;
   transition: border-color 0.3s ease;
 }
 
@@ -177,7 +185,7 @@
 
 .form-group textarea {
   resize: vertical;
-  min-height: 120px;
+  min-height: 130px;
 }
 
 .contact-submit {
@@ -186,13 +194,14 @@
   justify-content: center;
   gap: 12px;
   width: 100%;
-  padding: 16px 20px;
+  padding: 18px 20px;
   background: #f47718;
   border: none;
   border-radius: 4px;
   color: #0b0b0a;
   font-size: 13px;
   font-weight: 700;
+  letter-spacing: 0.3px;
   cursor: pointer;
   transition: background 0.3s ease, transform 0.3s ease;
 }
@@ -203,55 +212,19 @@
 }
 
 .form-note {
-  margin-top: 16px;
+  margin-top: 18px;
   color: #77787d;
   font-size: 11px;
-  line-height: 1.6;
+  line-height: 1.8;
+  letter-spacing: 0.15px;
   text-align: center;
 }
 
-@media (max-width: 900px) {
-  .contact-content {
-    grid-template-columns: 1fr;
-    gap: 55px;
-  }
-
-  .contact-info {
-    min-height: auto;
-  }
-
-  .contact-links {
-    margin-top: 35px;
-  }
-}
-
-@media (max-width: 600px) {
-  .contact-section {
-    padding: 85px 0;
-  }
-
-  .contact-heading {
-    margin-bottom: 50px;
-  }
-
-  .contact-heading h2 {
-    letter-spacing: -2px;
-  }
-
-  .contact-form {
-    padding: 24px 18px;
-  }
-
-  .form-heading h3 {
-    font-size: 21px;
-  }
-}
-
-
 .form-feedback {
-  margin-top: 14px;
+  margin-top: 16px;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.8;
+  letter-spacing: 0.15px;
 }
 
 .form-feedback.success {
@@ -267,14 +240,13 @@
   cursor: not-allowed;
 }
 
-
 /* WhatsApp confirmation */
 .contact-confirmation {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-top: 24px;
-  padding: 22px;
+  gap: 16px;
+  margin-top: 26px;
+  padding: 24px;
   background: #0b0b0a;
   border: 1px solid #34353a;
   border-radius: 6px;
@@ -286,12 +258,15 @@
   gap: 10px;
   color: #f47718;
   font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.2px;
 }
 
 .contact-confirmation > p {
   color: #999a9e;
   font-size: 12px;
-  line-height: 1.7;
+  line-height: 1.9;
+  letter-spacing: 0.15px;
 }
 
 .contact-whatsapp-link,
@@ -301,11 +276,12 @@
   justify-content: center;
   gap: 10px;
   width: 100%;
-  padding: 14px 16px;
+  padding: 16px;
   border-radius: 4px;
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.2px;
   text-decoration: none;
   cursor: pointer;
   transition: 0.3s ease;
@@ -340,19 +316,94 @@
 .contact-confirmation > small {
   color: #77787d;
   font-size: 10px;
-  line-height: 1.6;
+  line-height: 1.8;
+  letter-spacing: 0.15px;
   text-align: center;
 }
 
 .confirmation-success {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 20px;
-  padding: 15px;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 17px;
   background: rgba(143, 207, 69, 0.08);
   border: 1px solid rgba(143, 207, 69, 0.25);
   border-radius: 4px;
   color: #8fcf45;
   font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .contact-content {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .contact-info {
+    min-height: auto;
+  }
+
+  .contact-links {
+    margin-top: 35px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .contact-section {
+    padding: 85px 0;
+  }
+
+  .contact-heading {
+    margin-bottom: 50px;
+  }
+
+  .contact-heading h2 {
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+  }
+
+  .contact-heading > p {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .contact-info-top h3 {
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+  }
+
+  .contact-info-top p {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .contact-links a {
+    gap: 14px;
+    padding: 20px 0;
+  }
+
+  .contact-form {
+    padding: 26px 18px;
+  }
+
+  .form-heading {
+    margin-bottom: 30px;
+  }
+
+  .form-heading h3 {
+    font-size: 21px;
+    line-height: 1.4;
+  }
+
+  .form-group {
+    margin-bottom: 22px;
+  }
+
+  .contact-confirmation {
+    padding: 20px 16px;
+  }
 }

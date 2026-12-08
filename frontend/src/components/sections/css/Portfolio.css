@@ -19,22 +19,22 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 40px;
-  margin-bottom: 65px;
+  margin-bottom: 75px;
 }
 
 .portfolio-eyebrow {
   display: inline-block;
   color: var(--color-lime);
   font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 25px;
+  letter-spacing: 2.2px;
+  margin-bottom: 30px;
 }
 
 .portfolio-header h2 {
   color: var(--color-light);
   font-size: clamp(45px, 6vw, 72px);
-  line-height: 1.05;
-  letter-spacing: -4px;
+  line-height: 1.2;
+  letter-spacing: -2px;
 }
 
 .portfolio-header h2 span {
@@ -45,7 +45,8 @@
   max-width: 340px;
   color: var(--color-gray);
   font-size: 14px;
-  line-height: 1.9;
+  line-height: 2;
+  letter-spacing: 0.2px;
   padding-bottom: 8px;
 }
 
@@ -56,7 +57,7 @@
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 55px 28px;
+  gap: 60px 30px;
 }
 
 .project-card {
@@ -96,11 +97,11 @@
 
 .project-visual-label {
   position: absolute;
-  bottom: 18px;
-  left: 20px;
+  bottom: 20px;
+  left: 22px;
   color: rgba(255, 255, 255, 0.65);
   font-size: 9px;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.7px;
   z-index: 3;
 }
 
@@ -204,8 +205,8 @@
 .mockup-welcome {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin: 25px 0 18px;
+  gap: 7px;
+  margin: 28px 0 20px;
 }
 
 .mockup-welcome small,
@@ -217,16 +218,17 @@
 
 .mockup-welcome strong {
   font-size: clamp(12px, 2vw, 20px);
+  line-height: 1.4;
 }
 
 .mockup-balance {
-  padding: 17px;
+  padding: 18px;
   background: #20291c;
   border-radius: 7px;
   color: white;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .mockup-balance strong {
@@ -242,7 +244,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .mockup-stats div {
@@ -253,7 +255,7 @@
 
 .mockup-chart {
   height: 70px;
-  margin-top: 15px;
+  margin-top: 17px;
   display: flex;
   align-items: flex-end;
   gap: 8px;
@@ -305,10 +307,10 @@
 }
 
 .commerce-content {
-  margin-top: 25px;
+  margin-top: 28px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .commerce-content small {
@@ -318,8 +320,8 @@
 
 .commerce-content strong {
   font-size: clamp(22px, 4vw, 42px);
-  line-height: 0.95;
-  letter-spacing: -2px;
+  line-height: 1.1;
+  letter-spacing: -1px;
 }
 
 .commerce-content span {
@@ -331,7 +333,7 @@
   display: flex;
   gap: 10px;
   height: 37%;
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .commerce-product {
@@ -398,7 +400,7 @@
 .creative-center {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .creative-center span {
@@ -409,12 +411,12 @@
 
 .creative-center strong {
   font-size: clamp(40px, 7vw, 75px);
-  line-height: 0.82;
-  letter-spacing: -4px;
+  line-height: 1.05;
+  letter-spacing: -2px;
 }
 
 .creative-center small {
-  margin-top: 12px;
+  margin-top: 14px;
   font-size: 8px;
   letter-spacing: 2px;
   color: #aaa;
@@ -425,32 +427,35 @@
 ======================================== */
 
 .project-information {
-  padding-top: 22px;
+  padding-top: 26px;
 }
 
 .project-title-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 15px;
 }
 
 .project-number {
   color: var(--color-gray);
   font-size: 10px;
-  letter-spacing: 1px;
+  letter-spacing: 1.3px;
 }
 
 .project-title-row h3 {
   color: var(--color-light);
   font-size: 22px;
   font-weight: 600;
-  margin-top: 10px;
-  letter-spacing: -0.7px;
+  margin-top: 12px;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
 }
 
 .project-title-arrow {
   color: var(--color-lime);
   transition: transform 0.3s ease;
+  flex-shrink: 0;
 }
 
 .project-card:hover .project-title-arrow {
@@ -459,33 +464,35 @@
 
 .project-information > p {
   max-width: 500px;
-  margin-top: 12px;
+  margin-top: 16px;
   color: var(--color-gray);
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 1.9;
+  letter-spacing: 0.15px;
 }
 
 .project-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 17px;
+  gap: 9px;
+  margin-top: 20px;
 }
 
 .project-tags span {
-  padding: 7px 11px;
+  padding: 8px 12px;
   border: 1px solid var(--color-border);
   border-radius: 30px;
   color: var(--color-gray);
   font-size: 10px;
+  letter-spacing: 0.2px;
 }
 
 .project-status {
   display: inline-block;
-  margin-top: 16px;
+  margin-top: 18px;
   color: var(--color-lime);
   font-size: 9px;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
 }
 
@@ -498,15 +505,15 @@
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  margin-top: 65px;
-  padding-top: 28px;
+  margin-top: 75px;
+  padding-top: 32px;
   border-top: 1px solid var(--color-border);
 }
 
 .portfolio-footer > span {
   color: var(--color-gray);
   font-size: 10px;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.7px;
 }
 
 .portfolio-footer a {
@@ -534,11 +541,12 @@
   .portfolio-header {
     align-items: flex-start;
     flex-direction: column;
-    gap: 25px;
+    gap: 28px;
   }
 
   .portfolio-header p {
     max-width: 500px;
+    line-height: 1.9;
   }
 
   .project-featured .project-visual {
@@ -555,14 +563,25 @@
     padding: 85px 0;
   }
 
+  .portfolio-header {
+    margin-bottom: 50px;
+    gap: 22px;
+  }
+
   .portfolio-header h2 {
     font-size: 45px;
-    letter-spacing: -2px;
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  .portfolio-header p {
+    font-size: 13px;
+    line-height: 1.9;
   }
 
   .portfolio-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 45px;
   }
 
   .project-featured {
@@ -572,6 +591,20 @@
   .project-featured .project-visual,
   .project-visual {
     height: 270px;
+  }
+
+  .project-information {
+    padding-top: 22px;
+  }
+
+  .project-title-row h3 {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  .project-information > p {
+    font-size: 12px;
+    line-height: 1.9;
   }
 
   .mockup-dashboard {
@@ -595,6 +628,8 @@
   .portfolio-footer {
     align-items: flex-start;
     flex-direction: column;
+    margin-top: 55px;
+    padding-top: 25px;
   }
 }
 

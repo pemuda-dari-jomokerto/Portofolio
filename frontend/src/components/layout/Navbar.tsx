@@ -9,8 +9,9 @@ const navigation = [
   { label: 'Services', href: '/#services' },
   { label: 'Works', href: '/#works' },
   { label: 'Pricing', href: '/#pricing' },
-  { label: 'Testimonials', href: '/#testimonials' },
   { label: 'About', href: '/#about' },
+  { label: 'Our Team', href: '/#team' },
+  { label: 'Testimonials', href: '/#testimonials' },
 ];
 
 export default function Navbar() {
@@ -49,7 +50,11 @@ export default function Navbar() {
           className="navbar-logo"
           onClick={() => setMenuOpen(false)}
         >
-          <img src={brandLogo} alt="Kaboomi Studios" className="brand-logo-image" />
+          <img
+            src={brandLogo}
+            alt="Kaboomi Studios"
+            className="brand-logo-image"
+          />
         </a>
 
         <nav

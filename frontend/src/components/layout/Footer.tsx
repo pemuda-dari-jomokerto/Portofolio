@@ -12,7 +12,11 @@ function Footer() {
         <div className="footer-main">
           <div className="footer-brand">
             <a href="#home" className="footer-logo">
-              <img src={brandLogo} alt="Kaboomi Studios" className="brand-logo-image" />
+              <img
+                src={brandLogo}
+                alt="Kaboomi Studios"
+                className="brand-logo-image"
+              />
             </a>
 
             <p>
@@ -33,6 +37,7 @@ function Footer() {
               <a href="#works">Our Works</a>
               <a href="#pricing">Pricing</a>
               <a href="#about">About Us</a>
+              <a href="#team">Our Team</a>
             </div>
 
             <div className="footer-column">
@@ -45,7 +50,9 @@ function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© {currentYear} KABOOM! STUDIOS. All rights reserved.</p>
+          <p>
+            © {currentYear} KABOOM! STUDIOS. All rights reserved.
+          </p>
 
           <a href="#home" className="footer-back-top">
             BACK TO TOP <ArrowUp size={15} />
