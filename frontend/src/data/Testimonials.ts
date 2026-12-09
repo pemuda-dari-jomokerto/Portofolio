@@ -9,7 +9,7 @@ export interface Testimonial {
 
 export const testimonials: Testimonial[] = [
   {
-    name: 'Tatang',
+    name: 'Budi Santoso',
     role: 'Business Owner',
     project: 'Website Development',
     quote:
@@ -17,7 +17,7 @@ export const testimonials: Testimonial[] = [
     featured: true,
   },
   {
-    name: 'Faqih',
+    name: 'Ahmad Fauzi',
     role: 'Startup Founder',
     project: 'UI/UX Design',
     quote:
@@ -25,11 +25,19 @@ export const testimonials: Testimonial[] = [
     featured: false,
   },
   {
-    name: 'Rizman Imuts',
+    name: 'Komarudin',
     role: 'Small Business Owner',
     project: 'Landing Page',
     quote:
       'A space for real feedback about the final website and overall experience.',
     featured: false,
   },
+  {
+    name: 'Tatang Supriadi',
+    role: 'Academic',
+    project: 'Research Paper',
+    quote:
+      'A space for constructive feedback about the research methodology and findings.',
+    featured: false,
+  }
 ];

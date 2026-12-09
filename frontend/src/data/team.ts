@@ -1,4 +1,13 @@
 
+import kricoImage from '../assets/team/krico.png';
+import cagoImage from '../assets/team/cago.png';
+import kawasakiImage from '../assets/team/kawasaki.png';
+import estriperImage from '../assets/team/estriper.png';
+import kricoBeforeImage from '../assets/team/krico-before.png';
+import cagoBeforeImage from '../assets/team/cago-before.png';
+import kawasakiBeforeImage from '../assets/team/kawasaki-before.png';
+import estriperBeforeImage from '../assets/team/estriper-before.png';
+
 export interface TeamMember {
   id: number;
   character: string;
@@ -6,6 +15,7 @@ export interface TeamMember {
   role: string;
   bio: string;
   personality: string;
+  penguinBeforeImage: string | null;
   penguinImage: string | null;
   personImage: string | null;
 }
@@ -13,42 +23,46 @@ export interface TeamMember {
 export const teamMembers: TeamMember[] = [
   {
     id: 1,
-    character: 'Rico',
-    realName: 'Faqih',
+    character: 'Krico',
+    realName: 'Ir. Muhammad Akbar Alhariri',
     role: 'Team Member',
     bio: 'The unpredictable one. Always ready to bring ideas to life and get things done.',
     personality: 'CHAOTIC ENERGY',
-    penguinImage: null,
+    penguinBeforeImage: kricoBeforeImage,
+    penguinImage: kricoImage,
     personImage: null,
   },
   {
     id: 2,
     character: 'Cago',
-    realName: 'Nama Anggota 2',
+    realName: 'Faqih Arifin Putra',
     role: 'Team Member',
     bio: 'A unique personality with a role that makes the team stronger.',
     personality: 'COMING SOON',
-    penguinImage: null,
+    penguinBeforeImage: cagoBeforeImage,
+    penguinImage: cagoImage,
     personImage: null,
   },
   {
     id: 3,
     character: 'Kawasaki',
-    realName: 'Nama Anggota 3',
+    realName: 'Prof. Risman Hadi Nata',
     role: 'Team Member',
     bio: 'Bringing a different perspective and energy to the team.',
     personality: 'COMING SOON',
-    penguinImage: null,
+    penguinBeforeImage: kawasakiBeforeImage,
+    penguinImage: kawasakiImage,
     personImage: null,
   },
   {
     id: 4,
-    character: 'Striper',
-    realName: 'Nama Anggota 4',
+    character: 'Estriper',
+    realName: 'Dr. Muhammad Jalaludin Rumi',
     role: 'Team Member',
     bio: 'Another important part of the squad, with a personality of their own.',
     personality: 'COMING SOON',
-    penguinImage: null,
+    penguinBeforeImage: estriperBeforeImage,
+    penguinImage: estriperImage,
     personImage: null,
   },
 ];

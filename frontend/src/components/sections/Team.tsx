@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 
 import { teamMembers, type TeamMember } from '../../data/team';
 import './css/Team.css';
@@ -56,11 +56,19 @@ function Team() {
               >
                 <div className="team-card-image">
                   {member.penguinImage ? (
-                    <img
-                      src={member.penguinImage}
-                      alt={`${member.character} penguin`}
-                      className="team-penguin-image"
-                    />
+                    <>
+                      <img
+                        src={member.penguinBeforeImage ?? member.penguinImage}
+                        alt={`${member.character} penguin`}
+                        className="team-penguin-image team-penguin-image-before"
+                      />
+                      <img
+                        src={member.penguinImage}
+                        alt=""
+                        aria-hidden="true"
+                        className="team-penguin-image team-penguin-image-hover"
+                      />
+                    </>
                   ) : (
                     <div className="team-image-placeholder team-penguin-placeholder">
                       <span>🐧</span>
@@ -120,8 +128,8 @@ function Team() {
               className="team-bio-close"
               onClick={closeBio}
             >
-              <X size={18} />
-              <span>BACK TO THE TEAM</span>
+              <ArrowLeft size={17} />
+              <span>Back To Team</span>
             </button>
 
             <div className="team-bio-images">
