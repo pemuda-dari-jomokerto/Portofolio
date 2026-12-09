@@ -16,8 +16,10 @@ import "./css/Contact.css";
 const API_URL =
   import.meta.env.VITE_API_URL || "http://localhost:3000";
 
-// WhatsApp
+// Contact Information
 const WHATSAPP_NUMBER = "6285798162625";
+const EMAIL_ADDRESS = "kaboomistudios@gmail.com";
+const INSTAGRAM_URL = "https://www.instagram.com/kaboomistudios/";
 
 const DIRECT_MESSAGE =
   "Halo! Saya tertarik dengan layanan website Anda. Boleh saya bertanya lebih lanjut?";
@@ -25,6 +27,8 @@ const DIRECT_MESSAGE =
 const whatsappDirectUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   DIRECT_MESSAGE
 )}`;
+
+const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_ADDRESS}`;
 
 function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -35,13 +39,8 @@ function Contact() {
     "success" | "error" | ""
   >("");
 
-  // Menyimpan ID lead yang masih pending
   const [pendingLeadId, setPendingLeadId] = useState<string | null>(null);
-
-  // Menyimpan URL WhatsApp untuk dibuka kembali
   const [pendingWhatsappUrl, setPendingWhatsappUrl] = useState("");
-
-  // Status konfirmasi
   const [isConfirmed, setIsConfirmed] = useState(false);
 
   const handleSubmit = async (
@@ -61,8 +60,6 @@ function Contact() {
       detail_proyek: String(formData.get("message") || "").trim(),
     };
 
-    // Buka tab kosong saat interaksi pengguna
-    // untuk mengurangi kemungkinan popup diblokir
     const whatsappWindow = window.open("about:blank", "_blank");
 
     setIsSubmitting(true);
@@ -128,7 +125,7 @@ Saya ingin berdiskusi lebih lanjut mengenai proyek ini. Terima kasih!
         whatsappWindow.opener = null;
       }
 
-      // 5. Berikan informasi kepada pengunjung
+      // 5. Informasi kepada pengunjung
       setFeedback(
         whatsappWindow
           ? "Data tersimpan sementara. Silakan kirim pesan melalui WhatsApp, lalu kembali ke halaman ini untuk konfirmasi."
@@ -143,7 +140,6 @@ Saya ingin berdiskusi lebih lanjut mengenai proyek ini. Terima kasih!
     } catch (error) {
       console.error("Contact Form Error:", error);
 
-      // Tutup tab kosong jika proses gagal
       if (whatsappWindow && !whatsappWindow.closed) {
         whatsappWindow.close();
       }
@@ -161,7 +157,7 @@ Saya ingin berdiskusi lebih lanjut mengenai proyek ini. Terima kasih!
     }
   };
 
-  // Konfirmasi bahwa pengunjung sudah mengirim pesan
+  // Konfirmasi pengiriman WhatsApp
   const handleConfirmSubmission = async () => {
     if (!pendingLeadId || isConfirming || isConfirmed) return;
 
@@ -252,19 +248,25 @@ Saya ingin berdiskusi lebih lanjut mengenai proyek ini. Terima kasih!
             </div>
 
             <div className="contact-links">
-              <a href="mailto:hello@example.com">
+              {/* EMAIL */}
+              <a
+                href={gmailUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <span className="contact-link-icon">
                   <Mail size={19} />
                 </span>
 
                 <span>
                   <small>EMAIL US</small>
-                  <strong>hello@example.com</strong>
+                  <strong>{EMAIL_ADDRESS}</strong>
                 </span>
 
                 <ArrowUpRight size={19} />
               </a>
 
+              {/* WHATSAPP */}
               <a
                 href={whatsappDirectUrl}
                 target="_blank"
@@ -282,8 +284,9 @@ Saya ingin berdiskusi lebih lanjut mengenai proyek ini. Terima kasih!
                 <ArrowUpRight size={19} />
               </a>
 
+              {/* INSTAGRAM */}
               <a
-                href="#"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -293,7 +296,7 @@ Saya ingin berdiskusi lebih lanjut mengenai proyek ini. Terima kasih!
 
                 <span>
                   <small>INSTAGRAM</small>
-                  <strong>Follow our journey</strong>
+                  <strong>@kaboomistudios</strong>
                 </span>
 
                 <ArrowUpRight size={19} />
@@ -336,7 +339,7 @@ Saya ingin berdiskusi lebih lanjut mengenai proyek ini. Terima kasih!
                 id="contact-email"
                 name="email"
                 type="email"
-                placeholder="you@example.com"
+                placeholder="kaboomistudios@gmail.com"
                 autoComplete="email"
                 maxLength={254}
                 required
@@ -387,10 +390,13 @@ Saya ingin berdiskusi lebih lanjut mengenai proyek ini. Terima kasih!
             <button
               type="submit"
               className="contact-submit"
-              disabled={isSubmitting || isConfirming || !!pendingLeadId}
+              disabled={
+                isSubmitting ||
+                isConfirming ||
+                !!pendingLeadId
+              }
             >
               {isSubmitting ? "Sending..." : "Send Message"}
-
               <Send size={17} />
             </button>
 
@@ -404,7 +410,7 @@ Saya ingin berdiskusi lebih lanjut mengenai proyek ini. Terima kasih!
               </p>
             )}
 
-            {/* WhatsApp dan konfirmasi */}
+            {/* WHATSAPP CONFIRMATION */}
             {pendingLeadId && !isConfirmed && (
               <div className="contact-confirmation">
                 <div className="confirmation-heading">

@@ -1,98 +1,52 @@
 
 import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
+
 import { projects } from '../../data/projects';
+
+import dashboardImage from '../../assets/works/Dashboard.jpeg';
+import ecommerceImage from '../../assets/works/Ecommerce.jpeg';
+import creativeImage from '../../assets/works/Creative.jpeg';
+
 import './css/Portfolio.css';
 
-function ProjectVisual({ visual }: { visual: string }) {
+const projectVisuals = [
+  {
+    image: dashboardImage,
+    alt: 'Dashboard website preview',
+    visual: 'restaurant',
+  },
+  {
+    image: ecommerceImage,
+    alt: 'Ecommerce website preview',
+    visual: 'commerce',
+  },
+  {
+    image: creativeImage,
+    alt: 'Creative direction project preview',
+    visual: 'creative',
+  },
+];
+
+function ProjectVisual({
+  image,
+  alt,
+  visual,
+}: {
+  image: string;
+  alt: string;
+  visual: string;
+}) {
   return (
     <div className={`project-visual visual-${visual}`}>
-      {visual === 'sandwicharge' && (
-        <div className="mockup-dashboard">
-          <div className="mockup-sidebar">
-            <span className="mockup-logo">S.</span>
-            <span className="mockup-sidebar-line active" />
-            <span className="mockup-sidebar-line" />
-            <span className="mockup-sidebar-line" />
-            <span className="mockup-sidebar-line" />
-          </div>
+      <img
+        src={image}
+        alt={alt}
+        loading="lazy"
+        className="project-photo"
+      />
 
-          <div className="mockup-main">
-            <div className="mockup-topbar">
-              <span>Dashboard</span>
-              <span className="mockup-avatar">FA</span>
-            </div>
-
-            <div className="mockup-welcome">
-              <small>WELCOME BACK</small>
-              <strong>Your financial overview.</strong>
-            </div>
-
-            <div className="mockup-balance">
-              <small>TOTAL BALANCE</small>
-              <strong>Rp 12.500.000</strong>
-              <span>+12.8% this month</span>
-            </div>
-
-            <div className="mockup-stats">
-              <div />
-              <div />
-              <div />
-            </div>
-
-            <div className="mockup-chart">
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {visual === 'commerce' && (
-        <div className="mockup-commerce">
-          <div className="commerce-nav">
-            <strong>FORME.</strong>
-            <span>SHOP &nbsp; ABOUT &nbsp; CONTACT</span>
-          </div>
-
-          <div className="commerce-content">
-            <small>NEW COLLECTION 2026</small>
-            <strong>Find your<br />everyday style.</strong>
-            <span>DISCOVER COLLECTION ↗</span>
-          </div>
-
-          <div className="commerce-products">
-            <div className="commerce-product product-one" />
-            <div className="commerce-product product-two" />
-            <div className="commerce-product product-three" />
-          </div>
-        </div>
-      )}
-
-      {visual === 'creative' && (
-        <div className="mockup-creative">
-          <div className="creative-top">
-            <strong>NOIR®</strong>
-            <span>INDEPENDENT CREATIVE STUDIO</span>
-          </div>
-
-          <div className="creative-center">
-            <span>DESIGN BEYOND</span>
-            <strong>THE<br />ORDINARY.</strong>
-            <small>CREATIVE DIGITAL EXPERIENCES</small>
-          </div>
-
-          <div className="creative-bottom">
-            <span>BRANDING / DIGITAL / STRATEGY</span>
-            <span>EST. 2026</span>
-          </div>
-        </div>
-      )}
+      <div className="project-image-overlay" />
 
       <span className="project-visual-label">
         PROJECT PREVIEW
@@ -127,12 +81,15 @@ export default function Portfolio() {
 
         <div className="portfolio-grid">
           {projects.map((project, index) => {
-            const visual = ['sandwicharge', 'commerce', 'creative'][index];
+            const visual =
+              projectVisuals[index % projectVisuals.length];
 
             return (
               <article
                 className={`project-card ${
-                  index === 0 ? 'project-featured' : 'project-concept'
+                  index === 0
+                    ? 'project-featured'
+                    : 'project-concept'
                 }`}
                 key={project.slug}
               >
@@ -141,7 +98,11 @@ export default function Portfolio() {
                   className="project-image-link"
                   aria-label={`View ${project.title} project details`}
                 >
-                  <ProjectVisual visual={visual} />
+                  <ProjectVisual
+                    image={visual.image}
+                    alt={visual.alt}
+                    visual={visual.visual}
+                  />
 
                   <span className="project-open">
                     <ExternalLink size={19} />
@@ -152,7 +113,8 @@ export default function Portfolio() {
                   <div className="project-title-row">
                     <div>
                       <span className="project-number">
-                        / {String(index + 1).padStart(2, '0')} · {project.category}
+                        / {String(index + 1).padStart(2, '0')} ·{' '}
+                        {project.category}
                       </span>
 
                       <h3>
@@ -165,6 +127,7 @@ export default function Portfolio() {
                     <Link
                       to={`/portfolio/${project.slug}`}
                       aria-label={`Open ${project.title}`}
+                      className="project-arrow-link"
                     >
                       <ArrowUpRight
                         className="project-title-arrow"

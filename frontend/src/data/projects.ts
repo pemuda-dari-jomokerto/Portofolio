@@ -10,8 +10,8 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: 'sandwicharge',
-    title: 'Sandwicharge',
+    slug: 'restaurant',
+    title: 'restaurant',
     category: 'Web Application',
     description:
       'A web application project focused on creating a simple and accessible digital experience, with user profiles and financial data management.',

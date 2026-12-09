@@ -35,7 +35,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: 2,
     character: 'Cago',
-    realName: 'Faqih Arifin Putra',
+    realName: 'Dr. Faqih Arifin Putra',
     role: 'Team Member',
     bio: 'A unique personality with a role that makes the team stronger.',
     personality: 'COMING SOON',

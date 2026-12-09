@@ -4,10 +4,25 @@
 ======================================== */
 
 .portfolio-section {
-  padding: 130px 0;
-  background: var(--color-dark);
   position: relative;
   overflow: hidden;
+  padding: 130px 0;
+  background: var(--color-dark);
+}
+
+.portfolio-section::before {
+  content: "";
+  position: absolute;
+  top: -250px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 106, 0, 0.07),
+    transparent 70%
+  );
+  pointer-events: none;
 }
 
 /* ========================================
@@ -15,39 +30,41 @@
 ======================================== */
 
 .portfolio-header {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 40px;
-  margin-bottom: 75px;
+  margin-bottom: 70px;
 }
 
 .portfolio-eyebrow {
   display: inline-block;
-  color: var(--color-lime);
+  margin-bottom: 25px;
+  color: #ff7417;
   font-size: 11px;
-  letter-spacing: 2.2px;
-  margin-bottom: 30px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
 }
 
 .portfolio-header h2 {
   color: var(--color-light);
-  font-size: clamp(45px, 6vw, 72px);
-  line-height: 1.2;
-  letter-spacing: -2px;
+  font-size: clamp(45px, 6vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  font-weight: 700;
 }
 
 .portfolio-header h2 span {
-  color: var(--color-lime);
+  color: #ff7417;
 }
 
 .portfolio-header p {
-  max-width: 340px;
+  max-width: 350px;
+  padding-bottom: 8px;
   color: var(--color-gray);
   font-size: 14px;
   line-height: 2;
-  letter-spacing: 0.2px;
-  padding-bottom: 8px;
 }
 
 /* ========================================
@@ -55,9 +72,10 @@
 ======================================== */
 
 .portfolio-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 60px 30px;
+  gap: 55px 28px;
 }
 
 .project-card {
@@ -68,59 +86,110 @@
   grid-column: 1 / -1;
 }
 
+/* ========================================
+   IMAGE
+======================================== */
+
 .project-image-link {
-  display: block;
   position: relative;
+  display: block;
   overflow: hidden;
-  border-radius: 5px;
-  background: #202126;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  background: #181818;
+  isolation: isolate;
 }
 
 .project-visual {
+  position: relative;
   width: 100%;
   height: 340px;
-  position: relative;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+  background: #1a1a1a;
 }
 
 .project-featured .project-visual {
   height: 480px;
 }
 
-.project-image-link:hover .project-visual {
-  transform: scale(1.025);
+.project-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.3, 1),
+    filter 0.6s ease;
+}
+
+.visual-restaurant .project-photo {
+  object-position: center 55%;
+}
+
+.visual-commerce .project-photo {
+  object-position: center 50%;
+}
+
+.visual-creative .project-photo {
+  object-position: center 50%;
+}
+
+.project-image-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.05) 20%,
+    rgba(0, 0, 0, 0.12) 55%,
+    rgba(0, 0, 0, 0.65) 100%
+  );
+  transition: background 0.5s ease;
+}
+
+.project-image-link:hover .project-photo {
+  transform: scale(1.06);
+  filter: saturate(1.12);
+}
+
+.project-image-link:hover .project-image-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.02) 20%,
+    rgba(0, 0, 0, 0.18) 55%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
 }
 
 .project-visual-label {
   position: absolute;
-  bottom: 20px;
-  left: 22px;
-  color: rgba(255, 255, 255, 0.65);
+  z-index: 2;
+  bottom: 22px;
+  left: 24px;
+  color: rgba(255, 255, 255, 0.8);
   font-size: 9px;
-  letter-spacing: 1.7px;
-  z-index: 3;
+  font-weight: 600;
+  letter-spacing: 2px;
 }
 
 .project-open {
   position: absolute;
+  z-index: 3;
   top: 20px;
   right: 20px;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--color-lime);
-  color: var(--color-dark);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ff7417;
+  color: #111;
   opacity: 0;
   transform: translateY(8px);
-  transition: 0.3s ease;
-  z-index: 4;
+  transition: all 0.35s ease;
 }
 
 .project-image-link:hover .project-open {
@@ -129,305 +198,11 @@
 }
 
 /* ========================================
-   SANDWICHARGE MOCKUP
-======================================== */
-
-.visual-sandwicharge {
-  background:
-    radial-gradient(
-      circle at 75% 30%,
-      rgba(244, 119, 24, 0.12),
-      transparent 35%
-    ),
-    #20251c;
-}
-
-.mockup-dashboard {
-  width: 76%;
-  height: 78%;
-  display: flex;
-  overflow: hidden;
-  background: #f4f5ef;
-  border-radius: 9px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
-  color: #20231d;
-  transform: perspective(1000px) rotateX(3deg);
-}
-
-.mockup-sidebar {
-  width: 17%;
-  background: #171b16;
-  padding: 22px 13px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 25px;
-}
-
-.mockup-logo {
-  color: var(--color-lime);
-  font-size: 23px;
-  font-weight: 800;
-  margin-bottom: 15px;
-}
-
-.mockup-sidebar-line {
-  width: 75%;
-  height: 5px;
-  border-radius: 5px;
-  background: #484c45;
-}
-
-.mockup-sidebar-line.active {
-  background: var(--color-lime);
-}
-
-.mockup-main {
-  flex: 1;
-  padding: 25px 30px;
-  min-width: 0;
-}
-
-.mockup-topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.mockup-avatar {
-  background: #f47718;
-  padding: 8px;
-  border-radius: 50%;
-}
-
-.mockup-welcome {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin: 28px 0 20px;
-}
-
-.mockup-welcome small,
-.mockup-balance small {
-  color: #858b7d;
-  font-size: 8px;
-  letter-spacing: 1px;
-}
-
-.mockup-welcome strong {
-  font-size: clamp(12px, 2vw, 20px);
-  line-height: 1.4;
-}
-
-.mockup-balance {
-  padding: 18px;
-  background: #20291c;
-  border-radius: 7px;
-  color: white;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.mockup-balance strong {
-  font-size: clamp(15px, 2.5vw, 25px);
-}
-
-.mockup-balance span {
-  color: var(--color-lime);
-  font-size: 9px;
-}
-
-.mockup-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.mockup-stats div {
-  height: 35px;
-  border-radius: 5px;
-  background: #e6e9df;
-}
-
-.mockup-chart {
-  height: 70px;
-  margin-top: 17px;
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  border-bottom: 1px solid #dce0d6;
-}
-
-.mockup-chart span {
-  flex: 1;
-  background: #a9d44d;
-  border-radius: 3px 3px 0 0;
-}
-
-.mockup-chart span:nth-child(1) { height: 35%; }
-.mockup-chart span:nth-child(2) { height: 55%; }
-.mockup-chart span:nth-child(3) { height: 42%; }
-.mockup-chart span:nth-child(4) { height: 75%; }
-.mockup-chart span:nth-child(5) { height: 60%; }
-.mockup-chart span:nth-child(6) { height: 90%; }
-.mockup-chart span:nth-child(7) { height: 72%; }
-
-/* ========================================
-   E-COMMERCE MOCKUP
-======================================== */
-
-.visual-commerce {
-  background: #d9d5cb;
-  color: #24251f;
-}
-
-.mockup-commerce {
-  width: 85%;
-  height: 80%;
-  background: #f4f0e7;
-  padding: 25px;
-  overflow: hidden;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
-}
-
-.commerce-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 9px;
-}
-
-.commerce-nav strong {
-  font-size: 17px;
-  letter-spacing: 2px;
-}
-
-.commerce-content {
-  margin-top: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.commerce-content small {
-  font-size: 8px;
-  letter-spacing: 2px;
-}
-
-.commerce-content strong {
-  font-size: clamp(22px, 4vw, 42px);
-  line-height: 1.1;
-  letter-spacing: -1px;
-}
-
-.commerce-content span {
-  font-size: 8px;
-  letter-spacing: 1px;
-}
-
-.commerce-products {
-  display: flex;
-  gap: 10px;
-  height: 37%;
-  margin-top: 20px;
-}
-
-.commerce-product {
-  flex: 1;
-  border-radius: 3px;
-}
-
-.product-one {
-  background: linear-gradient(145deg, #c6b49d, #806c56);
-}
-
-.product-two {
-  background: linear-gradient(145deg, #b5b5a5, #62695d);
-}
-
-.product-three {
-  background: linear-gradient(145deg, #d7c4b4, #a17961);
-}
-
-/* ========================================
-   CREATIVE MOCKUP
-======================================== */
-
-.visual-creative {
-  background:
-    radial-gradient(
-      circle at 50% 45%,
-      rgba(244, 119, 24, 0.1),
-      transparent 45%
-    ),
-    #20211f;
-  color: #f0ece8;
-}
-
-.mockup-creative {
-  width: 85%;
-  height: 80%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 25px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.creative-top,
-.creative-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.creative-top strong {
-  font-size: 17px;
-  letter-spacing: 3px;
-}
-
-.creative-top span,
-.creative-bottom span {
-  font-size: 7px;
-  letter-spacing: 1.5px;
-  color: #aaa;
-}
-
-.creative-center {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.creative-center span {
-  color: var(--color-lime);
-  font-size: 9px;
-  letter-spacing: 3px;
-}
-
-.creative-center strong {
-  font-size: clamp(40px, 7vw, 75px);
-  line-height: 1.05;
-  letter-spacing: -2px;
-}
-
-.creative-center small {
-  margin-top: 14px;
-  font-size: 8px;
-  letter-spacing: 2px;
-  color: #aaa;
-}
-
-/* ========================================
    PROJECT INFORMATION
 ======================================== */
 
 .project-information {
-  padding-top: 26px;
+  padding-top: 25px;
 }
 
 .project-title-row {
@@ -444,32 +219,58 @@
 }
 
 .project-title-row h3 {
-  color: var(--color-light);
-  font-size: 22px;
-  font-weight: 600;
   margin-top: 12px;
+  color: var(--color-light);
+  font-size: 23px;
+  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.5px;
+}
+
+.project-title-row h3 a {
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+.project-title-row h3 a:hover {
+  color: #ff7417;
+}
+
+.project-arrow-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 116, 23, 0.4);
+  border-radius: 50%;
+  color: #ff7417;
+  transition: all 0.35s ease;
+}
+
+.project-card:hover .project-arrow-link {
+  background: #ff7417;
+  color: #111;
+  transform: translate(3px, -3px);
 }
 
 .project-title-arrow {
-  color: var(--color-lime);
   transition: transform 0.3s ease;
-  flex-shrink: 0;
-}
-
-.project-card:hover .project-title-arrow {
-  transform: translate(4px, -4px);
 }
 
 .project-information > p {
-  max-width: 500px;
-  margin-top: 16px;
+  max-width: 520px;
+  margin-top: 15px;
   color: var(--color-gray);
   font-size: 13px;
   line-height: 1.9;
-  letter-spacing: 0.15px;
+  letter-spacing: 0.1px;
 }
+
+/* ========================================
+   PROJECT TAGS
+======================================== */
 
 .project-tags {
   display: flex;
@@ -479,21 +280,42 @@
 }
 
 .project-tags span {
-  padding: 8px 12px;
-  border: 1px solid var(--color-border);
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 30px;
-  color: var(--color-gray);
+  color: #aaa;
   font-size: 10px;
   letter-spacing: 0.2px;
+  transition: all 0.3s ease;
 }
 
+.project-tags span:hover {
+  border-color: rgba(255, 116, 23, 0.5);
+  color: #ff7417;
+}
+
+/* ========================================
+   STATUS
+======================================== */
+
 .project-status {
-  display: inline-block;
-  margin-top: 18px;
-  color: var(--color-lime);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 19px;
+  color: #ff7417;
   font-size: 9px;
+  font-weight: 600;
   letter-spacing: 1.2px;
   text-transform: uppercase;
+}
+
+.project-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 /* ========================================
@@ -506,27 +328,27 @@
   align-items: center;
   gap: 20px;
   margin-top: 75px;
-  padding-top: 32px;
+  padding-top: 30px;
   border-top: 1px solid var(--color-border);
 }
 
 .portfolio-footer > span {
   color: var(--color-gray);
   font-size: 10px;
-  letter-spacing: 1.7px;
+  letter-spacing: 1.8px;
 }
 
 .portfolio-footer a {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--color-lime);
+  color: #ff7417;
   font-size: 13px;
   transition: gap 0.3s ease;
 }
 
 .portfolio-footer a:hover {
-  gap: 16px;
+  gap: 17px;
 }
 
 /* ========================================
@@ -541,16 +363,15 @@
   .portfolio-header {
     align-items: flex-start;
     flex-direction: column;
-    gap: 28px;
+    gap: 25px;
   }
 
   .portfolio-header p {
-    max-width: 500px;
-    line-height: 1.9;
+    max-width: 520px;
   }
 
   .project-featured .project-visual {
-    height: 380px;
+    height: 390px;
   }
 }
 
@@ -560,18 +381,21 @@
 
 @media (max-width: 600px) {
   .portfolio-section {
-    padding: 85px 0;
+    padding: 80px 0;
   }
 
   .portfolio-header {
-    margin-bottom: 50px;
-    gap: 22px;
+    margin-bottom: 45px;
+    gap: 20px;
+  }
+
+  .portfolio-eyebrow {
+    margin-bottom: 20px;
   }
 
   .portfolio-header h2 {
     font-size: 45px;
-    line-height: 1.2;
-    letter-spacing: -1px;
+    letter-spacing: -1.8px;
   }
 
   .portfolio-header p {
@@ -581,25 +405,38 @@
 
   .portfolio-grid {
     grid-template-columns: 1fr;
-    gap: 45px;
+    gap: 42px;
   }
 
   .project-featured {
     grid-column: auto;
   }
 
-  .project-featured .project-visual,
-  .project-visual {
+  .project-visual,
+  .project-featured .project-visual {
     height: 270px;
   }
 
+  .project-visual-label {
+    bottom: 17px;
+    left: 17px;
+  }
+
+  .project-open {
+    top: 13px;
+    right: 13px;
+    width: 38px;
+    height: 38px;
+    opacity: 1;
+    transform: none;
+  }
+
   .project-information {
-    padding-top: 22px;
+    padding-top: 20px;
   }
 
   .project-title-row h3 {
     font-size: 20px;
-    line-height: 1.4;
   }
 
   .project-information > p {
@@ -607,29 +444,24 @@
     line-height: 1.9;
   }
 
-  .mockup-dashboard {
-    width: 90%;
-    height: 75%;
+  .project-tags {
+    gap: 7px;
   }
 
-  .mockup-main {
-    padding: 15px;
-  }
-
-  .mockup-sidebar {
-    padding: 15px 8px;
-  }
-
-  .mockup-commerce,
-  .mockup-creative {
-    width: 90%;
+  .project-tags span {
+    padding: 7px 10px;
+    font-size: 9px;
   }
 
   .portfolio-footer {
     align-items: flex-start;
     flex-direction: column;
-    margin-top: 55px;
+    margin-top: 50px;
     padding-top: 25px;
+  }
+
+  .portfolio-footer a {
+    font-size: 12px;
   }
 }
 

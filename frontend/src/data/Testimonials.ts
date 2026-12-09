@@ -17,7 +17,7 @@ export const testimonials: Testimonial[] = [
     featured: true,
   },
   {
-    name: 'Ahmad Fauzi',
+    name: 'Jeff Bezos',
     role: 'Startup Founder',
     project: 'UI/UX Design',
     quote:
