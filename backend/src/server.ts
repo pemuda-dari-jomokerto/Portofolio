@@ -81,7 +81,7 @@ app.get('/api/supabase/health', async (_req, res) => {
 // ==========================================
 const HOST = "0.0.0.0";
 
-app.listen(PORT, HOST() => {
+app.listen(PORT, HOST, () => {
   console.log('=================================');
   console.log('Portfolio Backend Started');
   console.log(`Server: http://localhost:${PORT}`);
