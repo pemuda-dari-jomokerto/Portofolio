@@ -171,7 +171,7 @@ function Team() {
                 )}
 
                 <span className="team-bio-image-label">
-                  THE HUMAN
+                  Real Face
                 </span>
               </div>
             </div>

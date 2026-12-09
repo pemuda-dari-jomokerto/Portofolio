@@ -3,10 +3,17 @@ import kricoImage from '../assets/team/krico.png';
 import cagoImage from '../assets/team/cago.png';
 import kawasakiImage from '../assets/team/kawasaki.png';
 import estriperImage from '../assets/team/estriper.png';
+
 import kricoBeforeImage from '../assets/team/krico-before.png';
 import cagoBeforeImage from '../assets/team/cago-before.png';
 import kawasakiBeforeImage from '../assets/team/kawasaki-before.png';
 import estriperBeforeImage from '../assets/team/estriper-before.png';
+
+// Human photos
+import kricoPersonImage from '../assets/team/rico-person.png';
+import cagoPersonImage from '../assets/team/cago-person.png';
+import kawasakiPersonImage from '../assets/team/kawasaki-person.png';
+import estriperPersonImage from '../assets/team/striper-person.png';
 
 export interface TeamMember {
   id: number;
@@ -30,7 +37,7 @@ export const teamMembers: TeamMember[] = [
     personality: 'CHAOTIC ENERGY',
     penguinBeforeImage: kricoBeforeImage,
     penguinImage: kricoImage,
-    personImage: null,
+    personImage: kricoPersonImage,
   },
   {
     id: 2,
@@ -41,7 +48,7 @@ export const teamMembers: TeamMember[] = [
     personality: 'COMING SOON',
     penguinBeforeImage: cagoBeforeImage,
     penguinImage: cagoImage,
-    personImage: null,
+    personImage: cagoPersonImage,
   },
   {
     id: 3,
@@ -52,7 +59,7 @@ export const teamMembers: TeamMember[] = [
     personality: 'COMING SOON',
     penguinBeforeImage: kawasakiBeforeImage,
     penguinImage: kawasakiImage,
-    personImage: null,
+    personImage: kawasakiPersonImage,
   },
   {
     id: 4,
@@ -63,6 +70,6 @@ export const teamMembers: TeamMember[] = [
     personality: 'COMING SOON',
     penguinBeforeImage: estriperBeforeImage,
     penguinImage: estriperImage,
-    personImage: null,
+    personImage: estriperPersonImage,
   },
 ];

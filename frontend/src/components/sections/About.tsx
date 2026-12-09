@@ -6,28 +6,17 @@ import {
   Rocket,
 } from 'lucide-react';
 
+import founderImage from '../../assets/founder/founder.jpeg';
 import './css/About.css';
 
-const members = [
-  {
-    number: '01',
-    name: 'Founder One',
-    role: 'Developer & Technical Lead',
-    initials: 'F1',
-    description:
-      'Focused on building functional, responsive, and reliable digital products.',
-    skills: ['Frontend', 'Backend', 'Database'],
-  },
-  {
-    number: '02',
-    name: 'Founder Two',
-    role: 'UI/UX & Creative Designer',
-    initials: 'F2',
-    description:
-      'Focused on creating intuitive interfaces and meaningful user experiences.',
-    skills: ['UI Design', 'UX Research', 'Prototyping'],
-  },
-];
+const founder = {
+  number: '01',
+  name: 'Kaboomi Studio',
+  role: 'Founder & Developer',
+  description:
+    'Focused on building functional, responsive, and reliable digital products while combining technology with creative thinking.',
+  skills: ['Frontend', 'Backend', 'UI/UX Design', 'Database'],
+};
 
 const values = [
   {
@@ -55,22 +44,24 @@ export default function About() {
     <section className="about-section" id="about">
       <div className="container">
 
+        {/* ABOUT HEADER */}
         <div className="about-header">
           <span className="about-eyebrow">WHO WE ARE</span>
 
           <h2>
-            Two minds.
+            One mind.
             <br />
             One <span>digital vision.</span>
           </h2>
 
           <p>
-            We are a small creative technology team
-            combining development and design to build
-            digital experiences that make a difference.
+            We are a creative technology studio combining
+            development and design to build meaningful
+            digital experiences.
           </p>
         </div>
 
+        {/* OUR APPROACH */}
         <div className="about-story">
           <span className="about-label">OUR APPROACH</span>
 
@@ -90,43 +81,40 @@ export default function About() {
           </div>
         </div>
 
-        <div className="about-members-heading">
-          <span className="about-label">THE PEOPLE BEHIND THE WORK</span>
-          <span>01 — 02</span>
+        {/* FOUNDER */}
+            
+        <div className="about-members about-members-single">
+          <article className="member-card">
+            <div className="member-visual member-visual-founder">
+              <img
+                src={founderImage}
+                alt={founder.name}
+                className="member-founder-image"
+              />
+            </div>
+
+            <div className="member-information">
+              <span>{founder.role}</span>
+
+              <h3>{founder.name}</h3>
+
+              <p>{founder.description}</p>
+
+              <div className="member-skills">
+                {founder.skills.map((skill) => (
+                  <span key={skill}>{skill}</span>
+                ))}
+              </div>
+            </div>
+          </article>
         </div>
 
-        <div className="about-members">
-          {members.map((member) => (
-            <article className="member-card" key={member.number}>
-              <div className="member-visual">
-                <span className="member-initials">
-                  {member.initials}
-                </span>
 
-                <span className="member-number">
-                  / {member.number}
-                </span>
-              </div>
-
-              <div className="member-information">
-                <span>{member.role}</span>
-                <h3>{member.name}</h3>
-
-                <p>{member.description}</p>
-
-                <div className="member-skills">
-                  {member.skills.map((skill) => (
-                    <span key={skill}>{skill}</span>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
+        {/* OUR VALUES */}
         <div className="about-values">
           <div className="about-values-heading">
             <span className="about-label">WHAT DRIVES US</span>
+
             <h3>
               Our way of
               <br />
@@ -139,7 +127,10 @@ export default function About() {
               const Icon = value.icon;
 
               return (
-                <article className="about-value" key={value.title}>
+                <article
+                  className="about-value"
+                  key={value.title}
+                >
                   <span className="about-value-number">
                     0{index + 1}
                   </span>
@@ -148,6 +139,7 @@ export default function About() {
 
                   <div>
                     <h4>{value.title}</h4>
+
                     <p>{value.description}</p>
                   </div>
                 </article>
@@ -156,6 +148,7 @@ export default function About() {
           </div>
         </div>
 
+        {/* ABOUT FOOTER */}
         <div className="about-footer">
           <span>LET'S BUILD SOMETHING MEANINGFUL.</span>
 
